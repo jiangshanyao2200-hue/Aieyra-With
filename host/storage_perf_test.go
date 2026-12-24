@@ -47,7 +47,7 @@ type switchOnRead struct {
 }
 
 func (r switchOnRead) Read(p []byte) (int, error) {
-	r.client.assign(8, 0, 0)
+	r.client.assign(8)
 	return r.Reader.Read(p)
 }
 
@@ -63,7 +63,7 @@ func TestStorageAccountChangeAndBodyBoundary(t *testing.T) {
 		{strings.NewReader(body + "{}"), 400},
 		{strings.NewReader(body + "x"), 400},
 	} {
-		c.assign(7, 0, 0)
+		c.assign(7)
 		out := httptest.NewRecorder()
 		s.storage(out, httptest.NewRequest("POST", "/local/v1/preference", tc.reader), c)
 		if out.Code != tc.want {
@@ -79,7 +79,7 @@ func TestStorageAccountChangeAndBodyBoundary(t *testing.T) {
 func TestStoreReadResponse(t *testing.T) {
 	s := newService("", "", testDB(t, t.TempDir()), nil)
 	c := new(client)
-	c.assign(7, 0, 0)
+	c.assign(7)
 	body := `{"user":7,"id":"` + sampleID + `"}`
 	get := func(want string) {
 		t.Helper()
@@ -117,7 +117,7 @@ func BenchmarkLoadThread(b *testing.B) {
 	defer db.Close()
 	s := newService("", "", db, nil)
 	c := new(client)
-	c.assign(7, 0, 0)
+	c.assign(7)
 	q := recordRequest{User: 7, ID: sampleID, Summary: json.RawMessage(`{"id":"` + sampleID + `","updated":1}`)}
 	q.Content = json.RawMessage(`{"thread":` + string(q.Summary) + `,"blobs":["data:image/png;base64,` + strings.Repeat("YQAB", 1<<20) + `"]}`)
 	if _, err := queryStore(b.Context(), db, "save", q); err != nil {

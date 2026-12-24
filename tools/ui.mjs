@@ -1,3 +1,4 @@
+import desktopState from './desktop-state.cjs'
 import path from 'node:path'
 import fs from 'node:fs'
 import {createRequire} from 'node:module'
@@ -10,6 +11,7 @@ const require=createRequire(import.meta.url)
 const { createRsbuild, rspack }=require('@rsbuild/core')
 const { pluginReact }=require('@rsbuild/plugin-react')
 const fromWeb=(p)=>path.resolve(web,p)
+const sourceStamp=desktopState.source()
 const config={
  mode:'production',
  plugins:[pluginReact()],
@@ -77,3 +79,4 @@ if(![...assets].some(a=>a.endsWith('.mp4'))||!fs.existsSync(path.join(out,'studi
 fs.copyFileSync(fromWeb('preview.html'),path.join(out,'preview.html'))
 fs.copyFileSync(fromWeb('preview.js'),path.join(out,'static/preview.js'))
 fs.copyFileSync(path.join(root,'LICENSE'),path.join(out,'static/LICENSE.txt'))
+desktopState.built(sourceStamp)

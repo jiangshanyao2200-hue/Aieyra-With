@@ -8,6 +8,12 @@ Windows 桌面工作台。和 Eyra 对话、查询信息、生成图片，也可
 
 在 Releases 里下载 Setup.exe 和 SHA256SUMS.txt。在 PowerShell 中运行 `Get-FileHash .\文件名.exe -Algorithm SHA256`，核对结果后启动安装。登录后，官方客户端通过 HTTPS 检查增量更新。客户端校验 Ed25519 签名、版本、有效期和各文件的 SHA-256。需要更换安装基线时请使用 Releases 中的新安装包。
 
+## Windows 快速启动
+
+完整解压源代码后，双击 Start-Aieyra-with.bat 进入桌面端，或双击 Start-WebUI.bat 在浏览器中打开本机工作台。首次启动需要下面的构建工具和网络。启动器只在源码或构建产物发生变化时编译。安装版本使用随附的运行时，可以直接启动，无需开发工具。
+
+桌面和 WebUI 图标位于 installer/With.ico 与 installer/WebUI.ico。可以在 Windows 快捷方式属性中指定对应图标。安装程序会自动设置快捷方式。两个脚本均支持 --check 参数，可检查启动环境而不打开窗口。
+
 ## 从源代码构建
 
 使用 Windows x64、Node.js 24、npm、Go 1.26.12 或更高版本和 Windows 自带的 .NET Framework 4.x 编译器。在项目根目录运行下列命令。

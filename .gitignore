@@ -13,3 +13,10 @@ host/public/
 .vscode/
 .idea/
 .DS_Store
+data/
+data-location.json
+pending-migration.json
+migration-error.json
+*.sqlite3*
+*.db-wal
+*.db-shm

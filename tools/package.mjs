@@ -65,21 +65,10 @@ const config={
          }
        }
      }
-     // Provide direct WebUI launcher alongside Aieyra with.exe inside the portable/installed directory.
-     const webUiBat = [
-       '@echo off',
-       'chcp 65001 >nul',
-       'setlocal',
-       'set "DIR=%~dp0"',
-       'if not exist "%DIR%resources\\with-host.exe" (',
-       '  echo [Aieyra with] 未找到 resources\\with-host.exe',
-       '  pause',
-       '  exit /b 1',
-       ')',
-       'start "Aieyra with WebUI" "%DIR%resources\\with-host.exe" --web',
-       '',
-     ].join('\r\n')
-     fs.writeFileSync(path.join(appOutDir, 'Start-WebUI.bat'), webUiBat, 'utf8')
+     for (const file of ['Start-Aieyra-with.bat','Start-WebUI.bat']) {
+       fs.copyFileSync(path.resolve(file),path.join(appOutDir,file))
+     }
+     fs.copyFileSync(path.resolve('installer/WebUI.ico'),path.join(appOutDir,'WebUI.ico'))
    }
  },
  toolsets:{winCodeSign:'1.1.0',nsis:'1.2.1'},

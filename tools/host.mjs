@@ -1,3 +1,4 @@
+import desktopState from './desktop-state.cjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import {randomUUID} from 'node:crypto'
@@ -19,6 +20,7 @@ try{
   })
   if(r.status!==0)throw r.error||Error('Go build failed')
   if(verify && !fs.readFileSync(out).equals(fs.readFileSync(dest)))throw Error('Host differs from rebuild: '+out)
+  if(!verify)desktopState.record(out)
   console.log(out)
 }finally{
   if(verify)fs.rmSync(dest,{force:true})

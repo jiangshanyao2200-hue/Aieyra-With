@@ -178,11 +178,6 @@ func problem(w http.ResponseWriter, code int, msg string) {
 	_ = json.NewEncoder(w).Encode(map[string]any{"success": false, "message": msg})
 }
 
-// Optional native integrations are linked at compile time. The public web and
-// desktop hosts ship with no handler, filesystem lookup or plugin loader.
-var nativeRequest func(*service, http.ResponseWriter, *http.Request) bool
-var nativeIdentity func(*client, int64, int, int)
-
 // Use the same authenticated Home transport for session verification and
 // workbench traffic. Only call for an already validated, fixed route.
 func (c *client) useHomeSession(req *http.Request) {
@@ -197,11 +192,9 @@ func (c *client) useHomeSession(req *http.Request) {
 	req.Header.Set("X-With-Transport", c.desktop.binding)
 }
 
-func (c *client) assign(id int64, role, status int) {
+// Local workbench ownership is per user. Account roles never activate extra routes.
+func (c *client) assign(id int64) {
 	c.owner.Store(id)
-	if c.desktop != nil && nativeIdentity != nil {
-		nativeIdentity(c, id, role, status)
-	}
 }
 
 func isStaticRoute(path string) bool {
@@ -220,9 +213,6 @@ func (s *service) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 	if "http://"+r.Host != s.origin || r.URL.IsAbs() || (r.Header.Get("Origin") != "" && r.Header.Get("Origin") != s.origin) {
 		http.Error(w, "Local use only", 403)
-		return
-	}
-	if s.desktop != nil && nativeRequest != nil && nativeRequest(s, w, r) {
 		return
 	}
 	path := r.URL.Path
@@ -373,8 +363,8 @@ func writeVerifiedSession(w http.ResponseWriter, resp *http.Response, c *client,
 	var info struct {
 		Success *bool
 		Data    struct {
-			ID           int64
-			Role, Status int
+			ID     int64
+			Status int
 		}
 	}
 	b, err := io.ReadAll(io.LimitReader(resp.Body, 64<<10))
@@ -388,12 +378,12 @@ func writeVerifiedSession(w http.ResponseWriter, resp *http.Response, c *client,
 	stale := c.epoch.Load() != startEpoch
 	if !stale {
 		if !*info.Success {
-			c.assign(0, 0, 0)
+			c.assign(0)
 			c.forget()
 		} else if webAccount && info.Data.Status != 1 {
-			c.assign(0, 0, 0)
+			c.assign(0)
 		} else {
-			c.assign(info.Data.ID, info.Data.Role, info.Data.Status)
+			c.assign(info.Data.ID)
 			if c.confirmLogin() {
 				w.Header().Set("X-With-Kept", "yes")
 			}
@@ -466,7 +456,7 @@ func (s *service) forward(w http.ResponseWriter, r *http.Request, c *client) {
 				problem(w, 500, "无法清除本机登录状态，请检查文件权限。")
 				return
 			}
-			c.assign(0, 0, 0)
+			c.assign(0)
 			startEpoch = c.epoch.Add(1)
 		} else {
 			startEpoch = c.epoch.Load()
@@ -502,7 +492,7 @@ func (s *service) forward(w http.ResponseWriter, r *http.Request, c *client) {
 	if who && (resp.StatusCode == 401 || resp.StatusCode == 403) {
 		c.identity.Lock()
 		if c.epoch.Load() == startEpoch {
-			c.assign(0, 0, 0)
+			c.assign(0)
 			c.forget()
 		}
 		c.identity.Unlock()
@@ -514,7 +504,7 @@ func (s *service) forward(w http.ResponseWriter, r *http.Request, c *client) {
 	if !who && resp.StatusCode == 401 {
 		c.identity.Lock()
 		if ownerBefore > 0 && c.owner.Load() == ownerBefore {
-			c.assign(0, 0, 0)
+			c.assign(0)
 		}
 		c.identity.Unlock()
 	}

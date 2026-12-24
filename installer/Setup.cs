@@ -508,13 +508,13 @@ namespace AieyraSetup
             {
                 CreateShortcut(DesktopShortcutPath(), appExe, null, targetDir, appIcon, "Aieyra with 桌面程序");
                 if (File.Exists(hostExe))
-                    CreateShortcut(DesktopWebUiShortcutPath(), hostExe, "--web", targetDir, appIcon, "Aieyra with WebUI");
+                    CreateShortcut(DesktopWebUiShortcutPath(), hostExe, "--web", targetDir, System.IO.Path.Combine(targetDir, "WebUI.ico") + ",0", "Aieyra with WebUI");
             }
             if (startMenu)
             {
                 CreateShortcut(StartMenuShortcutPath(), appExe, null, targetDir, appIcon, "Aieyra with 桌面程序");
                 if (File.Exists(hostExe))
-                    CreateShortcut(StartMenuWebUiShortcutPath(), hostExe, "--web", targetDir, appIcon, "Aieyra with WebUI");
+                    CreateShortcut(StartMenuWebUiShortcutPath(), hostExe, "--web", targetDir, System.IO.Path.Combine(targetDir, "WebUI.ico") + ",0", "Aieyra with WebUI");
             }
         }
 

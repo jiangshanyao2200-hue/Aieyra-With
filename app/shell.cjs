@@ -235,6 +235,12 @@ async function officialTransport(binding, browser, origin, onChange, invalidate)
 
 // Home is an unprivileged top-level website in the existing window. It has
 // no preload, local host headers or desktop APIs. Its partition is scoped to the official origin.
+function isControlPage(url) {
+  try {
+    const parts=decodeURIComponent(url.pathname).replaceAll('\\','/').split('/').filter(Boolean)
+    return ['admin','console'].includes(parts[0]?.toLowerCase())
+  } catch { return true }
+}
 function websiteView(win, official, localOnly, browser) {
   const page = win.webContents
   const origins = new Set(Object.values(official).map(value => new URL(value).origin))
@@ -242,6 +248,7 @@ function websiteView(win, official, localOnly, browser) {
   const allowed = value => {
     try {
       const u = new URL(value)
+      if (firstParty.has(u.origin) && isControlPage(u)) return
       if (u.protocol === 'https:' && !u.username && !u.password && (firstParty.has(u.origin) || origins.has(u.origin))) return u
     } catch {}
   }
@@ -321,6 +328,11 @@ function websiteView(win, official, localOnly, browser) {
     const guard = (e,target) => {
       if (view?.webContents !== site || !route(target,false)) e.preventDefault()
     }
+    // The embedded site is for normal account and workspace pages only.
+    site.on('dom-ready',()=>{
+      if (view?.webContents !== site || !allowed(site.getURL())) return
+      void site.insertCSS('[data-admin-link],[data-console-link]{display:none!important}',{cssOrigin:'user'}).catch(()=>{})
+    })
     site.on('will-navigate',guard)
     site.on('will-redirect',(e,target,_same,mainFrame) => {if (mainFrame) guard(e,target)})
     site.on('did-start-loading',() => {
@@ -338,7 +350,12 @@ function websiteView(win, official, localOnly, browser) {
     }
     site.on('did-navigate',(_e,target,code) => landed(target,code))
     site.on('did-navigate-in-page',(_e,target,mainFrame) => {
-      if (mainFrame) landed(target)
+      if (!mainFrame) return
+      if (!allowed(target)) {
+        if(view?.webContents===site) { layout();load(official.website) }
+        return
+      }
+      landed(target)
     })
     site.on('did-stop-loading',() => {
       if (state === 'loading') landed(site.getURL())
@@ -535,9 +552,9 @@ function launch(binary, args = ['--desktop'], native = {}) {
       show: false,
       icon: path.join(__dirname, 'icon.png'),
       webPreferences: {
-        preload: native.preload || path.join(__dirname, 'preload.cjs'),
+        preload: path.join(__dirname, 'preload.cjs'),
         sandbox: true, nodeIntegration: false, contextIsolation: true,
-        webSecurity: true, webviewTag: false, navigateOnDragDrop: false, devTools: !app.isPackaged && !native.locked,
+        webSecurity: true, webviewTag: false, navigateOnDragDrop: false, devTools: !app.isPackaged,
         spellcheck: false, partition: 'with-renderer',
       },
     })
@@ -1214,6 +1231,9 @@ function launch(binary, args = ['--desktop'], native = {}) {
     if (!native.localHome) {
       const siteId=crypto.createHash('sha256').update(new URL(official.website).origin).digest('hex').slice(0,16)
       browser = session.fromPartition('persist:with-official-'+siteId)
+      browser.webRequest.onBeforeRequest({urls:['https://api.aieyra.cn/*','https://aieyra.cn/*','https://www.aieyra.cn/*']},(request,reply)=>{
+        reply({cancel:isControlPage(new URL(request.url))})
+      })
       if(!app.isPackaged)await native.prepareWebsite?.(browser)
       bridge = await officialTransport(binding,browser,new URL(official.website).origin,()=>{
         clearHubCache()
@@ -1277,10 +1297,7 @@ function launch(binary, args = ['--desktop'], native = {}) {
         } catch { finish(false); return }
         const lines = createInterface({ input: proc.stdout })
         lines.on('line', (line) => {
-          if (settled) {
-            if (proc === host && url && !closing && main && !main.isDestroyed()) native.onLine?.(line, main, url)
-            return
-          }
+          if (settled) return
           if (!/^http:\/\/127\.0\.0\.1:\d{1,5}\/workbench$/.test(line)) return
           const prevHost = host
           binary = nextBinary
@@ -1325,7 +1342,6 @@ function launch(binary, args = ['--desktop'], native = {}) {
       const lines = createInterface({ input: proc.stdout })
       lines.on('line', line => {
         if (proc !== host) return
-        if (url && !closing && main && !main.isDestroyed()) native.onLine?.(line, main, url)
         if (!/^http:\/\/127\.0\.0\.1:\d{1,5}\/workbench$/.test(line)) return
         clearTimeout(started)
         const wasReady = Boolean(currentUrl)

@@ -140,7 +140,7 @@ func TestStale401DoesNotClearNewOwner(t *testing.T) {
 	}))
 	defer up.Close()
 	c := &client{http: up.Client()}
-	c.assign(11, 1, 1)
+	c.assign(11)
 	s := newService("", up.URL, nil, nil)
 	done := make(chan struct{})
 	go func() {
@@ -151,7 +151,7 @@ func TestStale401DoesNotClearNewOwner(t *testing.T) {
 	<-started
 	// New login verified while the old request was in flight.
 	c.identity.Lock()
-	c.assign(22, 1, 1)
+	c.assign(22)
 	c.identity.Unlock()
 	close(release)
 	<-done
