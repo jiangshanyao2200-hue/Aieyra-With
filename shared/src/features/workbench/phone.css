@@ -1,0 +1,432 @@
+/* Only one set of controls is mounted. Keep the desktop sidebar's flex layout. */
+.drawer-list {
+  display: contents;
+}
+.studio[data-phone] {
+  --side: min(88vw, 352px);
+  --safe-l: max(10px, env(safe-area-inset-left));
+  --safe-r: max(10px, env(safe-area-inset-right));
+  --safe-b: max(9px, env(safe-area-inset-bottom));
+  --h: var(--phone-height, 100dvh);
+  position: fixed;
+  inset: var(--phone-top, 0px) 0 auto;
+  height: var(--h);
+  display: block;
+  overscroll-behavior: none;
+  transition: none;
+}
+.studio[data-phone] main {
+  height: 100%;
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+}
+.studio[data-phone] :is(button, summary) {
+  touch-action: manipulation;
+}
+.studio[data-phone] :is(input, textarea, select) {
+  font-size: 16px;
+}
+.studio[data-phone]
+  :is(.feed, .drawer-list, .sheet, .dock, .mentions > [role="listbox"]) {
+  overscroll-behavior: contain;
+}
+.studio[data-phone] .topline {
+  min-height: 56px;
+  gap: 0;
+  padding: max(5px, env(safe-area-inset-top)) 6px 5px;
+  background: linear-gradient(100deg, #212035cf, #26243e91);
+  backdrop-filter: blur(12px);
+}
+.studio[data-phone] .topline :is(.quick-new, .reveal, .storage, .meter) {
+  display: inline-flex;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  justify-content: center;
+  padding: 0;
+  gap: 3px;
+  border: 0;
+  border-radius: 15px;
+}
+.studio[data-phone] .topline .meter {
+  width: auto;
+  padding-inline: 5px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.studio[data-phone] .topline :is(.storage, .meter) span {
+  display: none;
+}
+.studio[data-phone] .topline .storage::before {
+  inset: 12px;
+}
+.studio[data-phone] .topline .storage svg {
+  width: 18px;
+  height: 18px;
+}
+.studio[data-phone] .topline .quick-new {
+  order: 3;
+}
+.studio[data-phone] .topline .title {
+  flex: 1;
+  flex-direction: column;
+  align-items: start;
+  gap: 0;
+  margin: 0 4px;
+  position: relative;
+  justify-content: center;
+  min-height: 44px;
+}
+.studio[data-phone] .topline .title h1 {
+  margin: 0;
+  max-width: 100%;
+  font-size: 15px;
+  line-height: 21px;
+}
+.phone-model {
+  font-weight: 450;
+  font-size: 12px;
+  color: #d2d1e6;
+  gap: 4px;
+  max-width: 100%;
+  line-height: 18px;
+}
+.phone-model::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+.phone-model span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.phone-model svg {
+  flex: none;
+  width: 13px;
+  height: 13px;
+}
+.studio[data-phone] .task-shortcut {
+  min-height: 40px;
+  padding: 0 5px;
+  gap: 4px;
+  max-width: 100%;
+}
+.studio[data-phone] .read {
+  padding-top: 14px;
+  padding-bottom: 8px;
+}
+.studio[data-phone] .feed {
+  scroll-padding-block: 16px;
+  overflow-anchor: none;
+}
+.studio[data-phone] .read :is(.question, .markdown, .live-body) {
+  font-size: 16px;
+  line-height: 1.62;
+  overflow-wrap: anywhere;
+}
+.studio[data-phone] .read .author {
+  max-width: 100%;
+}
+.studio[data-phone] .picture-actions :is(a, button) {
+  min-height: 40px;
+}
+.studio[data-phone] .dock {
+  width: min(680px, calc(100% - 20px));
+  padding: 6px 0 var(--safe-b);
+  max-height: 70%;
+}
+.studio[data-phone] .dock.empty {
+  max-height: none;
+  justify-content: flex-start;
+  min-height: 0;
+}
+.studio[data-phone] .dock.empty::before,
+.studio[data-phone] .dock.empty::after {
+  display: none;
+}
+.studio[data-phone] .dock.empty .welcome {
+  margin: auto;
+  padding-bottom: 5vh;
+}
+.studio[data-phone] .dock.empty .composer {
+  margin-top: 0;
+}
+.studio[data-phone] .dock.empty:not(:has(.welcome)) .composer {
+  margin-top: auto;
+}
+.studio[data-phone] .dock:has(.mentions) {
+  overflow: visible;
+}
+.studio[data-phone] .mentions {
+  max-height: min(265px, calc(var(--h) * 0.35));
+  inset-inline: 0;
+  margin: auto;
+}
+.studio[data-phone] .mentions aside {
+  display: none;
+}
+.studio[data-phone] .composer {
+  padding: 5px;
+  display: grid;
+  align-items: end;
+  border-radius: 25px;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  grid-template-areas: "attach attach attach" "mode mode mode" "intent intent intent" "add type send";
+  gap: 0 4px;
+  background: linear-gradient(112deg, #323145eb, #28293ce8);
+  backdrop-filter: blur(13px);
+}
+.studio[data-phone] .composer .toolfoot,
+.studio[data-phone] .composer .sendrow {
+  display: contents;
+}
+.studio[data-phone]
+  .composer
+  :is(.attached, .file-progress, .art-intent, .phone-mode) {
+  margin: 4px 5px 6px;
+  max-width: calc(100% - 10px);
+}
+.studio[data-phone] .composer .attached {
+  min-height: 42px;
+}
+.studio[data-phone] .composer .attached .icon {
+  width: 38px;
+  height: 38px;
+  flex: none;
+}
+.studio[data-phone] .composer .phone-mode {
+  grid-area: mode;
+  justify-self: start;
+  font-size: 13px;
+  color: #c1f7ee;
+  min-height: 35px;
+  padding: 3px 10px;
+  border-radius: 15px;
+  background: #9bfde714;
+}
+.phone-mode svg {
+  width: 15px;
+  height: 15px;
+}
+.studio[data-phone] .composer .art-intent {
+  min-height: 36px;
+  border-radius: 14px;
+}
+.studio[data-phone] .composer textarea,
+.studio[data-phone] .empty .composer textarea {
+  grid-area: type;
+  min-height: 44px;
+  max-height: clamp(44px, calc(var(--h) * 0.24), 144px);
+  padding: 10px 2px;
+  margin: 0;
+  width: 100%;
+  font-size: 16px;
+  line-height: 24px;
+  overscroll-behavior: contain;
+}
+.studio[data-phone] .composer .sendrow :is(.send, .mini-tool) {
+  height: 44px;
+  width: 44px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+}
+.studio[data-phone] .composer .sendrow .mini-tool {
+  grid-area: add;
+  color: #edeaff;
+}
+.studio[data-phone] .composer .sendrow .send {
+  grid-area: send;
+}
+.studio[data-phone] .composer .sendrow .mini-tool svg {
+  width: 23px;
+  height: 23px;
+}
+.studio[data-phone] .composer .sendrow .send svg {
+  width: 21px;
+  height: 21px;
+}
+.studio[data-phone] .composer .sendrow .stop svg {
+  width: 16px;
+  height: 16px;
+}
+.studio[data-phone] .shade {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: #08071785;
+}
+.studio[data-phone] > aside {
+  position: absolute;
+  inset: 0 auto 0 0;
+  transform: translateX(-101%);
+  visibility: hidden;
+  background: linear-gradient(165deg, #302e45, #1b1b2b 80%);
+  backdrop-filter: none;
+  padding: max(8px, env(safe-area-inset-top)) 14px var(--safe-b)
+    max(14px, env(safe-area-inset-left));
+  border-radius: 0 24px 24px 0;
+}
+.studio[data-phone].drawer > aside {
+  transform: none;
+  visibility: visible;
+}
+.studio[data-phone] .brand-row {
+  margin: 0 0 10px;
+  flex: none;
+}
+.studio[data-phone] .brand-row .icon,
+.studio[data-phone] #motion-slot .backdrop-toggle {
+  height: 44px;
+  width: 44px;
+}
+.studio[data-phone] .drawer-list {
+  display: block;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+.studio[data-phone]
+  :is(.new-chat, .phone-tools .mini-tool, .phone-tools .engine) {
+  width: 100%;
+  max-width: none;
+  height: 47px;
+  gap: 11px;
+  font-size: 14px;
+  justify-content: flex-start;
+  padding-inline: 13px;
+  border-radius: 14px;
+}
+.phone-tools {
+  margin: 16px 0 4px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.phone-tools h2,
+.studio[data-phone] .history-label {
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  font-weight: 500;
+  margin: 12px 12px 8px;
+}
+.phone-tools .engine-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+}
+.phone-tools .engine svg:last-child {
+  margin-left: auto;
+  display: block;
+}
+.phone-tools .engine span {
+  text-align: left;
+}
+.phone-tools .engine[data-trigger="image"] svg:first-child {
+  color: #debbff;
+}
+.phone-tools .mini-tool {
+  margin-top: 4px;
+}
+.phone-tools .switch {
+  margin-left: auto;
+  min-width: 32px;
+  padding: 3px;
+  border-radius: 16px;
+  background: #e1dfff29;
+}
+.switch::before {
+  display: block;
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: #e2dff1;
+  border-radius: 50%;
+  transition: transform 0.18s;
+}
+.phone-tools [aria-pressed="true"] .switch {
+  background: #9fefdb;
+}
+.phone-tools [aria-pressed="true"] .switch::before {
+  background: #224441;
+  transform: translateX(12px);
+}
+.phone-actions {
+  display: flex;
+  gap: 6px;
+}
+.studio[data-phone] .phone-actions .icon {
+  font-size: 13px;
+  flex: 1;
+  height: 44px;
+}
+.phone-actions .icon:last-child {
+  color: #f4b3c7;
+}
+.studio[data-phone] .history button {
+  min-height: 44px;
+}
+.studio[data-phone] .side-bottom {
+  padding-top: 4px;
+  margin-top: 6px;
+  flex: none;
+}
+.studio[data-phone] .user-options {
+  max-height: calc(var(--h) - 84px - var(--safe-b));
+  overflow: auto;
+}
+.studio[data-phone] .user-options .account-trigger {
+  min-height: 44px;
+}
+.studio[data-phone] .sheet:not(.model-sheet) {
+  max-height: calc(var(--h) - 24px);
+  inset-block: var(--phone-top, 0px)
+    calc(100% - var(--h) - var(--phone-top, 0px));
+}
+.studio[data-phone] .sheet::backdrop {
+  backdrop-filter: blur(3px);
+}
+#studio[data-short] .studio .dock.empty .welcome {
+  display: none;
+}
+#studio[data-short] .studio .dock.empty .composer {
+  margin-top: auto;
+}
+#studio[data-short] .studio .topline {
+  min-height: 44px;
+  padding-block: 0;
+}
+#studio[data-short] .studio .brand-row {
+  margin-bottom: 3px;
+}
+#studio[data-short] .studio .side-bottom {
+  margin-top: 2px;
+  padding: 0;
+}
+#studio[data-short] .studio .dock {
+  padding-block: 3px;
+}
+#studio[data-short] .studio .composer textarea {
+  max-height: 66px;
+}
+#studio[data-short] .studio .drawer-list:focus-within .find {
+  scroll-margin-top: 6px;
+}
+#studio[data-tight] .studio .brand-row,
+#studio[data-tight] .studio .sidebar-actions {
+  display: none;
+}
+#studio[data-tight] .studio .composer textarea {
+  max-height: 44px;
+}
+#studio[data-tight] .studio .dock:not(.empty) {
+  max-height: 85%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio[data-phone] > aside,
+  .switch::before {
+    transition: none;
+  }
+}

@@ -1,0 +1,15 @@
+node_modules/
+artifacts/
+dist/
+build/
+host/public/
+.env*
+*.log
+*.pem
+*.pfx
+*.key
+*.sqlite*
+*.lnk
+.vscode/
+.idea/
+.DS_Store

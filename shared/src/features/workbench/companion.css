@@ -1,0 +1,538 @@
+/* A compact editor that follows the studio surface and system motion settings. */
+.studio .welcome .welcome-name {
+  max-width: min(100%, 85vw);
+  padding: 0;
+  transition: filter 0.25s var(--ease);
+}
+.studio .welcome-name:hover {
+  filter: brightness(1.1);
+}
+.studio .welcome-name .face,
+.studio .welcome-name svg {
+  flex: none;
+}
+.role-greeting {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 0.06em 0.06em;
+}
+.studio .sheet:has(.persona-panel) {
+  width: min(510px, calc(100vw - 22px));
+  max-height: min(90dvh, 820px);
+  background: linear-gradient(143deg, #363146f5, #1c1a2afc 64%, #242538fa);
+  border: 1px solid #eee7ff30;
+  box-shadow: 0 24px 72px #09071869;
+}
+.studio .sheet:has(.persona-panel) .sheet-body {
+  padding: 22px 24px 18px;
+}
+.studio .sheet:has(.persona-panel) .sheet-title {
+  margin-bottom: 14px;
+}
+.persona-panel {
+  font-size: 14px;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+}
+.persona-panel :is(button, label),
+.role-tabs,
+.role-list,
+.role-edit,
+.mem-list > div,
+.role-card,
+.persona-panel footer,
+.eyra-hint,
+.materials,
+.sent-materials,
+.file-result > div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.persona-panel button,
+.file-result button,
+.eyra-hint button {
+  font-size: 13px;
+  min-height: 36px;
+  justify-content: center;
+  border-radius: 12px;
+  transition:
+    color 0.2s,
+    background 0.2s,
+    transform 0.2s var(--ease);
+}
+.persona-panel button:active,
+.file-result button:active,
+.eyra-hint button:active {
+  transform: scale(0.97);
+}
+.persona-panel :is(button, input, textarea):focus-visible,
+.studio .welcome-name:focus-visible {
+  outline: 2px solid var(--lav);
+  outline-offset: 2px;
+}
+.persona-panel svg,
+.eyra-hint svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.role-tabs {
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #09051842;
+}
+.role-tabs button {
+  flex: 1;
+  min-height: 37px;
+  color: var(--muted);
+}
+.role-tabs button[aria-pressed='true'] {
+  background: linear-gradient(110deg, #e1d4ff27, #fed8ff18);
+  box-shadow:
+    0 4px 12px #0b062126,
+    inset 0 0 0 1px #fff1;
+  color: var(--ink);
+}
+.persona-panel section {
+  animation: enter 0.26s var(--ease);
+}
+.role-list {
+  overflow-x: auto;
+  margin: 12px 0 9px;
+  padding: 3px 0;
+  scrollbar-width: none;
+}
+.role-list button {
+  min-height: 30px;
+  flex: none;
+  max-width: 135px;
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  border-radius: 18px;
+  padding: 4px 11px;
+  color: #d1c9e5;
+}
+.role-list button svg {
+  vertical-align: middle;
+  margin-right: 4px;
+}
+.role-list button[aria-pressed='true'],
+.role-list button:hover,
+.role-edit button:hover {
+  color: #f6e9ff;
+  background: #e2cbff16;
+}
+.role-card {
+  padding: 17px;
+  gap: 18px;
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 0 5%, #ecbcff2b, transparent 60%),
+    linear-gradient(115deg, #ffffff09, #7a9ff91a);
+  border: 1px solid #ffffff13;
+}
+.role-card > button:first-child {
+  position: relative;
+  padding: 0;
+  flex: none;
+}
+.studio .role-card .face {
+  width: 68px;
+  height: 68px;
+  object-fit: cover;
+  box-shadow:
+    0 0 0 3px #ede7ff17,
+    0 4px 24px #0d031940;
+}
+.role-card i {
+  position: absolute;
+  bottom: -2px;
+  right: -3px;
+  background: #eadcff;
+  color: #413457;
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  border: 2px solid #443d58;
+}
+.role-card i svg {
+  width: 13px;
+}
+.role-card label {
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  align-items: stretch;
+  color: #d3cadf;
+  font-size: 12px;
+  gap: 1px;
+}
+.role-card label input {
+  font-weight: 600;
+  font-size: 19px;
+  letter-spacing: 0.02em;
+  line-height: 32px;
+  color: var(--ink);
+  border-bottom: 1px solid #eadfff38;
+  padding: 0;
+}
+.persona-panel .character {
+  display: block;
+  margin: 17px 0 8px;
+}
+.character small {
+  float: right;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.persona-panel textarea {
+  font: inherit;
+  line-height: 1.7;
+  width: 100%;
+  display: block;
+  margin-top: 8px;
+  border-radius: 14px;
+  padding: 12px 14px;
+  resize: vertical;
+  min-height: 106px;
+  max-height: 25dvh;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  background: #0d0a1936;
+}
+.persona-panel textarea::placeholder {
+  color: var(--dim);
+}
+.studio .persona-panel p,
+.window-note {
+  font-size: 12px;
+  color: #bdb7cc;
+  line-height: 1.7;
+  margin: 4px 0;
+}
+.persona-panel .role-edit,
+.persona-panel .mem-switch {
+  justify-content: space-between;
+  margin: 12px 0 4px;
+}
+.persona-panel .mem-switch {
+  margin-top: 18px;
+  cursor: pointer;
+}
+.mem-switch input {
+  appearance: none;
+  flex: none;
+  width: 38px;
+  height: 23px;
+  background: #57526d;
+  border-radius: 20px;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.23s;
+}
+.mem-switch input:checked {
+  background: var(--lav);
+}
+.mem-switch input::after {
+  content: '';
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  width: 17px;
+  background: #fcf9ff;
+  box-shadow: 0 1px 6px #12102730;
+  border-radius: 50%;
+  transition: transform 0.22s var(--ease);
+}
+.mem-switch input:checked::after {
+  transform: translateX(15px);
+}
+.persona-panel :disabled {
+  opacity: 0.44;
+}
+.persona-panel .role-edit button,
+.reset-memory {
+  font-size: 12px;
+  color: #c6bfd7;
+}
+.mem-list {
+  max-height: 24dvh;
+  overflow: auto;
+}
+.mem-list textarea {
+  min-height: 64px;
+  padding: 8px 11px;
+}
+.persona-panel footer {
+  justify-content: flex-end;
+  margin-top: 12px;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+}
+.persona-panel footer button {
+  padding: 0 19px;
+  min-height: 39px;
+  color: #c5bdd9;
+}
+.persona-panel footer button:last-child,
+.file-result button:first-child,
+.eyra-hint button:not(.icon) {
+  background: linear-gradient(108deg, #e4d4ff, #f9d6e7);
+  font-weight: 600;
+  color: #342943;
+}
+.persona-panel [role='alert'] {
+  color: var(--pink);
+  padding: 8px 0;
+}
+.studio .eyra-hint {
+  animation: enter 0.28s var(--ease);
+  margin: 9px auto 0;
+  max-width: 100%;
+  width: fit-content;
+  line-height: 1.6;
+  padding: 8px 11px;
+  font-size: 13px;
+  gap: 10px;
+  border: 1px solid #e4dcff21;
+  background: #211f31d9;
+  border-radius: 18px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.studio .eyra-hint .face {
+  flex: none;
+  width: 31px;
+  height: 31px;
+}
+.studio .eyra-hint button {
+  flex: none;
+  min-height: 32px;
+  padding: 4px 11px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.studio .eyra-hint .icon {
+  width: 28px;
+  height: 32px;
+  padding: 0;
+}
+.studio .materials {
+  overflow-x: auto;
+  scrollbar-width: none;
+  max-width: 100%;
+  padding: 8px 9px 0;
+  gap: 6px;
+}
+.studio .composer .materials .attached {
+  flex: none;
+  width: auto;
+  max-width: 85%;
+  margin: 0;
+  gap: 4px;
+  padding: 4px 6px;
+}
+.studio .materials .attached b {
+  font-size: 12px;
+  padding: 0 5px;
+}
+.studio .materials .attached span {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 165px;
+  padding: 0;
+}
+.studio .materials .attached span svg {
+  display: none;
+}
+.studio .materials .attached button:not(.icon) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+}
+.studio .materials .attached img {
+  width: 34px;
+  height: 34px;
+}
+.sent-materials {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  max-width: 100%;
+  margin: 11px 0 3px auto;
+}
+.sent-materials button {
+  position: relative;
+  max-width: min(300px, 80%);
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-radius: 14px;
+  padding: 0;
+  background: #e1dfff13;
+}
+.sent-materials button:not(:has(img)) {
+  padding: 9px 14px;
+}
+.sent-materials img {
+  border-radius: 14px;
+  display: block;
+  max-width: min(110px, 26vw);
+  max-height: 120px;
+  object-fit: cover;
+}
+.sent-materials small {
+  position: absolute;
+  left: 5px;
+  bottom: 5px;
+  padding: 1px 7px;
+  background: #171527bf;
+  border-radius: 12px;
+  color: white;
+}
+.sent-materials b {
+  color: var(--lav);
+  margin-right: 8px;
+}
+.studio .file-result {
+  max-width: min(450px, 100%);
+  margin: 10px 0;
+  padding: 15px;
+  border: 1px solid var(--line);
+  background: linear-gradient(125deg, #ead9ff15, #adb4ec0b);
+  border-radius: 17px;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.file-result strong {
+  font-size: 15px;
+}
+.file-result details {
+  margin: 9px 0 14px;
+  color: #d0c9e6;
+  font-size: 13px;
+}
+.file-result pre {
+  overflow: auto;
+  max-height: 13rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font: inherit;
+}
+.file-result button {
+  padding: 6px 14px;
+  background: #e2cbff12;
+}
+.window-note {
+  display: block;
+}
+@media (max-width: 600px) {
+  .studio .sheet:has(.persona-panel) .sheet-body {
+    padding: 15px;
+  }
+  .role-card {
+    padding: 13px;
+    gap: 14px;
+  }
+  .studio .role-card .face {
+    width: 55px;
+    height: 55px;
+  }
+  .persona-panel textarea {
+    font-size: 16px;
+  }
+  .studio .eyra-hint {
+    display: grid;
+    grid-template-columns: 30px 1fr 30px;
+    gap: 5px 8px;
+  }
+  .eyra-hint button:not(.icon) {
+    grid-row: 2;
+    grid-column: 2;
+    justify-self: start;
+  }
+  .eyra-hint .icon {
+    grid-area: 1/3;
+  }
+  .studio .composer .materials .attached button:not(.icon) span {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio .persona-panel *,
+  .studio .eyra-hint,
+  .mem-switch input::after {
+    animation: none;
+    transition: none;
+  }
+}
+
+.studio .welcome .welcome-name .face.person-face {
+  font-size: inherit;
+}
+.studio .exchange .author .face.person-face {
+  right: auto;
+  left: 0;
+}
+.studio .welcome .welcome-name .role-greeting {
+  max-width: min(56vw, 8em);
+}
+.studio .eyra-hint .face {
+  pointer-events: none;
+}
+.studio .window-note {
+  font-size: 12px;
+  color: var(--muted);
+}
+.studio .composer .materials .attached .icon {
+  flex: none;
+}
+
+.studio .exchange .sent-materials {
+  margin-inline-end: var(--inset);
+  max-width: calc(100% - var(--inset));
+}
+.studio .exchange :is(.file-result, .window-note) {
+  margin-inline-start: var(--inset);
+  max-width: min(450px, calc(100% - var(--inset)));
+}
+.studio .composer .materials {
+  grid-area: attach;
+  min-width: 0;
+  width: 100%;
+  padding: 3px 0 9px;
+  overscroll-behavior-x: contain;
+}
+.studio[data-phone] .composer .materials {
+  padding: 4px 5px 6px;
+}
+.studio .dock:has(.mentions) {
+  overflow: visible;
+  z-index: 6;
+}
+.studio .mentions {
+  max-height: min(280px, 33dvh);
+}
+.studio .mentions em {
+  color: var(--lav);
+  font-style: normal;
+}
+
+.studio .menu-divider{height:1px;border:0;margin:5px 8px;background:#b9afce36}
+.studio .persona-panel .mem-filter{border-radius:12px;background:#8881aa12;padding:9px 12px;color:inherit;border:1px solid #bbb4d946;width:100%;font:inherit}
+.studio .mem-list>.mem-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:10px 0;border-bottom:1px solid #ad99da29}
+.studio .mem-row .mem-tools{display:flex;grid-column:1/-1;align-items:center;gap:5px}
+.studio .mem-tools small{margin-right:auto;opacity:.75}
+.studio .mem-tools button{width:auto;height:26px;padding:3px 9px;border-radius:9px;font-size:12px}
+.studio .mem-tools button[aria-pressed=true]{background:#9982ff33;color:#c1afff}
+.studio button.with-leave{margin:10px 0 16px;color:#ed8c9c;width:100%}

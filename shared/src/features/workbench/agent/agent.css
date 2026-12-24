@@ -1,0 +1,1017 @@
+.studio .ey-folder,
+.studio .ey-report > summary,
+.studio .ey-archive summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.studio .ey-folder {
+  gap: 4px;
+  max-width: min(44vw, 370px);
+  min-width: 0;
+}
+.studio .ey-folder .icon {
+  display: flex;
+  width: auto;
+  min-width: 30px;
+  padding: 0 5px;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  transition: background-color 0.18s, color 0.18s, transform 0.16s;
+}
+.studio .ey-folder .icon:hover {
+  color: #fff;
+  transform: translateY(-1px);
+}
+.ey-folder span {
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 92px;
+}
+.studio .ey-folder button.ey-crew {
+  flex-shrink: 0;
+}
+.studio .ey-crew[aria-pressed='true'],
+.ey-report .ey-proof {
+  color: #84dfb9;
+  background: #48dcb214;
+  border: 1px solid #48dcb228;
+  border-radius: 7px;
+  padding: 2px 7px;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.ey-report .ey-proof[data-wait='true'] {
+  background: #f0b87216;
+  border-color: #f0b87230;
+  color: #f2c48c;
+}
+
+/* Completed execution drawer (Codex / Claude CLI aesthetic in Aieyra monochrome) */
+.studio .ey-report {
+  margin: 7px 0 5px var(--inset, 0);
+  color: #c2c2ca;
+  font-family: var(--eyra-ui);
+  font-size: 12px;
+  max-width: min(640px, calc(100% - var(--inset, 0)));
+}
+.studio .ey-report > summary,
+.studio .ey-archive summary {
+  cursor: pointer;
+  list-style: none;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 29px;
+  border-radius: 10px;
+  transition: color 0.16s, background-color 0.16s, border-color 0.16s;
+}
+.studio .ey-report > summary::-webkit-details-marker,
+.studio .ey-plan::-webkit-details-marker,
+.studio .ey-step-disclosure > summary::-webkit-details-marker,
+.studio .ey-batch-group > summary::-webkit-details-marker,
+.studio .ey-sub-card > summary::-webkit-details-marker,
+.studio .ey-archive summary::-webkit-details-marker {
+  display: none;
+}
+.studio .ey-report > summary {
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  padding: 3px 10px;
+  margin-bottom: 4px;
+  color: #d4d4dc;
+  background: #ffffff07;
+  border: 1px solid #ffffff14;
+}
+.studio .ey-report > summary:hover,
+.studio .ey-archive summary:hover {
+  color: #fff;
+  background: #ffffff10;
+  border-color: #ffffff24;
+}
+.studio .ey-report > summary > svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  opacity: 0.82;
+}
+.studio .ey-report-title {
+  color: #eeeef2;
+  font-weight: 530;
+}
+.studio .ey-report > summary span + span,
+.studio .ey-archive summary span {
+  opacity: 0.78;
+  font-variant-numeric: tabular-nums;
+}
+.studio .ey-report .ey-paused {
+  color: #f2c48c;
+  opacity: 1;
+}
+.studio .ey-report > summary .ey-report-caret {
+  margin-left: 1px;
+  transition: transform 0.16s ease;
+}
+.studio .ey-report[open] > summary .ey-report-caret,
+.studio .ey-archive details[open] > summary svg:last-child {
+  transform: rotate(180deg);
+}
+
+.studio .ey-report > section {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  max-height: clamp(124px, 28dvh, 288px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #ffffff26 transparent;
+  scroll-padding-block: 8px;
+  outline-offset: 3px;
+  background: #141417d9;
+  border: 1px solid #ffffff16;
+  border-radius: 12px;
+  padding: 9px 11px;
+  margin: 4px 0 2px;
+  animation: ey-open 0.18s ease-out;
+}
+.studio .ey-report-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #ffffff10;
+  min-width: 0;
+}
+.studio .ey-report-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+.studio .ey-report-head strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: #ececf0;
+  font-weight: 540;
+  font-size: 12px;
+}
+.studio .ey-report-head strong svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  color: #a4a4ae;
+}
+.studio .ey-report-head strong span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.studio .ey-report-say {
+  color: #d7d7de;
+  font-size: 12px;
+  line-height: 1.62;
+  padding: 5px 9px;
+  border-left: 2px solid #ffffff26;
+  background: #ffffff05;
+  border-radius: 0 7px 7px 0;
+  text-wrap: balance;
+  line-break: strict;
+  font-feature-settings: 'halt' 1;
+  text-autospace: normal;
+}
+.studio .ey-report-meta {
+  color: #8f8f99;
+  font-size: 11px;
+  padding-top: 6px;
+  border-top: 1px solid #ffffff10;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Shared CLI step row & expandable tool detail (live + finished) */
+.studio .ey-timeline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3px;
+}
+.studio .ey-timeline-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3px;
+  min-width: 0;
+}
+.studio .ey-step-note {
+  color: #d4d4dc;
+  font-size: 11.5px;
+  line-height: 1.58;
+  padding: 3px 0 2px 9px;
+  border-left: 2px solid #ffffff22;
+  margin: 2px 0 1px;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  line-break: strict;
+  font-feature-settings: 'halt' 1;
+  text-autospace: normal;
+}
+.studio .ey-step-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 25px;
+  min-width: 0;
+  padding: 2px 5px;
+  border-radius: 7px;
+  color: #c9c9d1;
+  line-height: 1.45;
+  transition: background-color 0.14s, color 0.14s;
+}
+.studio .ey-step-row[data-running='true'] {
+  color: #f4f4f7;
+  background: #ffffff07;
+}
+.studio .ey-step-row[data-failed='true'] {
+  color: #f1a792;
+}
+.studio .ey-step-row > svg:first-child {
+  width: 13.5px;
+  height: 13.5px;
+  flex: none;
+  color: #9e9ea8;
+}
+.studio .ey-step-row[data-running='true'] > svg:first-child {
+  color: #ececf0;
+}
+.studio .ey-step-row[data-failed='true'] > svg:first-child {
+  color: #f1a792;
+}
+.studio .ey-step-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.studio .ey-verb {
+  font-style: normal;
+  font-weight: 500;
+  color: #9c9ca6;
+}
+.studio .ey-step-row[data-running='true'] .ey-verb {
+  color: #d8d8df;
+}
+.studio .ey-step-row[data-failed='true'] .ey-verb {
+  color: #f1a792;
+}
+.studio .ey-target {
+  font-family: ui-monospace, SFMono-Regular, Consolas, 'Cascadia Mono', monospace;
+  font-size: 11.5px;
+  color: #ececf1;
+  background: none;
+  padding: 0;
+}
+.studio .ey-step-row[data-failed='true'] .ey-target {
+  color: #f6bfb0;
+}
+.studio .ey-row-err {
+  color: #f1a792;
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 180px;
+}
+.studio .ey-step-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  margin-left: auto;
+}
+.studio .ey-step-meta small {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: #8f8f99;
+}
+.studio .ey-step-meta .ey-detail {
+  color: #a8a8b2;
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.studio .ey-diff-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  opacity: 1 !important;
+}
+.studio .ey-add {
+  color: #7fdcb9;
+  font-weight: 560;
+}
+.studio .ey-del {
+  color: #f09d88;
+  font-weight: 560;
+}
+.studio .ey-ok {
+  width: 13px;
+  height: 13px;
+  color: #7fdcb9;
+  flex: none;
+}
+
+/* Expandable step & batch groups */
+.studio .ey-step-disclosure,
+.studio .ey-batch-group {
+  min-width: 0;
+  border-radius: 8px;
+}
+.studio .ey-step-disclosure > summary,
+.studio .ey-batch-group > summary {
+  cursor: pointer;
+  list-style: none;
+}
+.studio .ey-step-disclosure > summary:hover,
+.studio .ey-batch-group > summary:hover {
+  background: #ffffff0a;
+  color: #fff;
+}
+.studio .ey-step-caret {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  color: #7d7d87;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+.studio .ey-step-disclosure[open] > summary .ey-step-caret,
+.studio .ey-batch-group[open] > summary .ey-step-caret,
+.studio .ey-sub-card[open] > summary .ey-step-caret,
+.studio .ey-plan-card[open] > summary .ey-step-caret {
+  transform: rotate(90deg);
+  color: #d6d6de;
+}
+.studio .ey-batch-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  margin: 2px 0 4px 11px;
+  padding-left: 10px;
+  border-left: 1px solid #ffffff16;
+}
+.studio .ey-step-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  margin: 3px 0 5px 11px;
+  padding: 7px 9px;
+  border-left: 1px solid #ffffff1c;
+  background: #0d0d10b8;
+  border-radius: 0 8px 8px 0;
+  min-width: 0;
+}
+.studio .ey-cli-cmd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.studio .ey-cli-cmd code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 11px;
+  color: #e4e4ea;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.studio .ey-cli-cmd small {
+  flex: none;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  color: #84dfb9;
+  background: #48dcb214;
+}
+.studio .ey-cli-cmd small[data-failed='true'] {
+  color: #f09d88;
+  background: #f07c641a;
+}
+.studio .ey-cli-err {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #f3b29f;
+  background: #f07c6412;
+  border: 1px solid #f07c6428;
+  border-radius: 7px;
+  padding: 5px 8px;
+  overflow-wrap: anywhere;
+}
+.studio .ey-cli-output {
+  margin: 0;
+  padding: 7px 9px;
+  max-height: 148px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-radius: 7px;
+  background: #09090cb8;
+  border: 1px solid #ffffff10;
+  font: 11px/1.48 ui-monospace, SFMono-Regular, Consolas, monospace;
+  color: #c8c8d2;
+  white-space: pre-wrap;
+  word-break: break-word;
+  scrollbar-width: thin;
+}
+.studio .ey-diff-block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1px solid #ffffff12;
+  background: #09090cd0;
+  font: 11px/1.48 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.studio .ey-diff-line {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  gap: 5px;
+  padding: 1px 7px;
+  min-width: 0;
+}
+.studio .ey-diff-line span {
+  user-select: none;
+  opacity: 0.78;
+}
+.studio .ey-diff-line code {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font: inherit;
+  color: inherit;
+  background: none;
+  padding: 0;
+}
+.studio .ey-diff-del {
+  background: #f07c6414;
+  color: #f2b4a4;
+  border-left: 2px solid #e07b6788;
+}
+.studio .ey-diff-add {
+  background: #48dcb214;
+  color: #9ae8c8;
+  border-left: 2px solid #59c99e88;
+}
+.studio .ey-diff-ctx {
+  background: transparent;
+  color: #9898a3;
+  border-left: 2px solid transparent;
+}
+.studio .ey-live-diff-old {
+  border-bottom: 1px solid #ffffff12;
+  padding: 2px 0;
+}
+.studio .ey-cli-sources {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.studio .ey-cli-sources li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  font-size: 11px;
+}
+.studio .ey-cli-sources b {
+  flex: none;
+  color: #e4e4ea;
+  font-weight: 540;
+}
+.studio .ey-cli-sources span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #8f8f99;
+}
+
+/* Sub-cards (crew, handoff, notes, checkpoints) */
+.studio .ey-notes-group {
+  display: grid;
+  gap: 4px;
+  padding-top: 4px;
+  border-top: 1px solid #ffffff0f;
+}
+.studio .ey-sub-card {
+  border: 1px solid #ffffff10;
+  background: #ffffff04;
+  border-radius: 8px;
+  padding: 3px 8px;
+}
+.studio .ey-sub-card > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  cursor: pointer;
+  list-style: none;
+  color: #c8c8d2;
+  font-size: 11.5px;
+}
+.studio .ey-sub-card > summary svg:first-child {
+  width: 13px;
+  height: 13px;
+  color: #9999a3;
+  flex: none;
+}
+.studio .ey-sub-card > summary small {
+  margin-left: auto;
+  color: #8f8f99;
+  font-size: 11px;
+}
+.studio .ey-sub-card > summary .ey-step-caret {
+  margin-left: 4px;
+}
+.studio .ey-sub-card > summary:not(:has(small)) .ey-step-caret {
+  margin-left: auto;
+}
+.studio .ey-sub-card p,
+.studio .ey-archive p {
+  margin: 4px 0 2px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font: inherit;
+  color: #c8c8d2;
+  line-height: 1.62;
+}
+
+/* Plan checklist card (live + finished) */
+.studio .ey-plan-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+  background: #ffffff04;
+  border: 1px solid #ffffff12;
+  border-radius: 8px;
+  padding: 4px 8px;
+}
+.studio .ey-plan {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  color: #e4e4ec;
+  font-size: 11.5px;
+  font-weight: 520;
+  cursor: pointer;
+  list-style: none;
+}
+.studio .ey-plan svg {
+  width: 13.5px;
+  height: 13.5px;
+  flex: none;
+  color: #b4b4be;
+}
+.studio .ey-plan span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.studio .ey-plan small {
+  color: #9a9aa4;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.studio .ey-plan-track {
+  height: 2px;
+  border-radius: 2px;
+  background: #ffffff12;
+  overflow: hidden;
+}
+.studio .ey-plan-track i {
+  display: block;
+  height: 100%;
+  background: #84dfb9;
+  border-radius: 2px;
+  transition: width 0.25s ease;
+}
+.studio .ey-plan-list {
+  display: grid;
+  gap: 3px;
+}
+.studio .ey-plan-card:not([open]) .ey-plan-list {
+  display: none;
+}
+.studio .ey-plan-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 20px;
+  font-size: 11.5px;
+  color: #8e8e98;
+}
+.studio .ey-plan-item[data-state='done'] {
+  color: #84dfb9;
+}
+.studio .ey-plan-item[data-state='active'] {
+  color: #f4f4f7;
+  font-weight: 520;
+}
+.studio .ey-plan-item[data-state='blocked'] {
+  color: #f2c48c;
+}
+.studio .ey-plan-item svg {
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+.studio .ey-plan-item span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.48;
+  text-wrap: pretty;
+}
+.studio .ey-plan-phase-pill,
+.studio .ey-plan-phase-id {
+  font-style: normal;
+  font: 600 10px/1.3 ui-monospace, SFMono-Regular, Consolas, monospace;
+  padding: 1px 6px;
+  border-radius: 5px;
+  color: #84dfb9;
+  background: #48dcb214;
+  border: 1px solid #48dcb228;
+  white-space: nowrap;
+  flex: none;
+}
+.studio .ey-plan-goal {
+  font-size: 11px;
+  color: #9e9ea8;
+  padding: 2px 0 4px;
+  border-bottom: 1px solid #ffffff0d;
+}
+.studio .ey-plan-phase {
+  display: grid;
+  gap: 3px;
+  padding: 4px 0 3px;
+}
+.studio .ey-plan-phase + .ey-plan-phase {
+  border-top: 1px solid #ffffff0c;
+  padding-top: 6px;
+}
+.studio .ey-plan-phase-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: #c8c8d2;
+}
+.studio .ey-plan-phase[data-state='done'] .ey-plan-phase-head {
+  color: #84dfb9;
+}
+.studio .ey-plan-phase[data-state='active'] .ey-plan-phase-head {
+  color: #f4f4f8;
+}
+.studio .ey-plan-phase[data-state='blocked'] .ey-plan-phase-head {
+  color: #f2c48c;
+}
+.studio .ey-plan-phase-head svg {
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+.studio .ey-plan-phase-head strong {
+  font-weight: 540;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.studio .ey-plan-phase-head small {
+  margin-left: auto;
+  color: #8f8f99;
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+.studio .ey-plan-phase-steps {
+  display: grid;
+  gap: 2px;
+  padding-left: 14px;
+  border-left: 1px solid #ffffff14;
+  margin-left: 5px;
+}
+.studio .ey-earlier-row {
+  display: flex;
+  align-items: center;
+}
+
+/* Live execution stream */
+.studio .ey-steps {
+  box-sizing: border-box;
+  border-inline-start: 1px solid #ffffff1c;
+  margin: 6px 0 6px 7px;
+  padding-inline-start: 12px;
+  max-width: min(640px, 100%);
+  overflow-x: hidden;
+  font-family: var(--eyra-ui);
+  color: #bcbcc5;
+  font-size: 12px;
+  line-height: 1.5;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+.studio .ey-steps .ey-say {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: #e4e4eb;
+  background: #ffffff07;
+  border: 1px solid #ffffff12;
+  border-radius: 9px;
+  padding: 6px 10px;
+  line-height: 1.52;
+  animation: ey-open 0.16s ease-out;
+}
+.studio .ey-say-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex: none;
+  background: #d8d8df;
+  box-shadow: 0 0 0 3px #ffffff12;
+}
+.studio .ey-steps .ey-say span {
+  white-space: normal;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  line-break: strict;
+  font-feature-settings: 'halt' 1;
+  text-autospace: normal;
+}
+.studio .ey-steps .ey-live-prep {
+  border: 1px dashed #ffffff1a;
+  background: #ffffff05;
+}
+.studio .ey-steps .ey-step-row {
+  animation: ey-open 0.16s ease-out;
+}
+.studio .ey-steps .ey-live-code {
+  background: #101013e0;
+  border: 1px solid #ffffff1a;
+  border-radius: 9px;
+  overflow: hidden;
+  min-width: 0;
+}
+.studio .ey-steps .ey-live-code-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px;
+  border-bottom: 1px solid #ffffff12;
+  font-size: 11.5px;
+  color: #dedee6;
+  min-width: 0;
+}
+.studio .ey-steps .ey-live-code-head svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  color: #bdbdc7;
+}
+.studio .ey-steps .ey-live-code-head span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.studio .ey-steps .ey-live-code-head small {
+  color: #8f8f99;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.studio .ey-steps .ey-live-code-head button {
+  background: #ffffff12;
+  color: #ececf0;
+  border: 0;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  flex: none;
+}
+.studio .ey-steps .ey-live-code-head button:hover {
+  background: #ffffff22;
+  color: #fff;
+}
+.studio .ey-steps .ey-live-code pre {
+  margin: 0;
+  padding: 7px 10px;
+  max-height: 108px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  font: 11px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+  color: #c8c8d2;
+  white-space: pre-wrap;
+  word-break: break-word;
+  scrollbar-width: thin;
+}
+.studio .ey-steps .ey-live-code[data-compact='true'] pre {
+  max-height: 94px;
+  color: #b8b8c4;
+}
+.studio .ey-steps .ey-live-code[data-expanded='true'] pre {
+  max-height: 260px;
+}
+
+/* Live telemetry bar, live stdout preview & Execution Log Console */
+.studio .ey-step-live-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3px;
+  min-width: 0;
+}
+.studio .ey-live-stdout {
+  margin: 0 0 2px 18px;
+  padding: 5px 8px;
+  max-height: 82px;
+  overflow: hidden;
+  border-left: 1px solid #ffffff1e;
+  border-radius: 0 6px 6px 0;
+  background: #09090cb8;
+  font: 10.5px/1.44 ui-monospace, SFMono-Regular, Consolas, monospace;
+  color: #bcbcc6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.studio .ey-live-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+  padding: 3px 6px;
+  border-radius: 8px;
+  background: #ffffff05;
+  border: 1px solid #ffffff10;
+  min-width: 0;
+}
+.studio .ey-live-telemetry {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-size: 11px;
+  color: #9e9ea9;
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+}
+.studio .ey-live-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+.studio .ey-proto-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 5px;
+  font: 10.5px/1.35 ui-monospace, SFMono-Regular, Consolas, monospace;
+  color: #84dfb9;
+  background: #48dcb214;
+  border: 1px solid #48dcb226;
+  white-space: nowrap;
+}
+.studio .ey-log-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 6px;
+  border: 1px solid #ffffff14;
+  background: #ffffff08;
+  color: #d4d4de;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.14s, color 0.14s, border-color 0.14s;
+}
+.studio .ey-log-btn:hover {
+  background: #ffffff14;
+  border-color: #ffffff26;
+  color: #fff;
+}
+.studio .ey-log-btn[aria-expanded='true'],
+.studio .ey-log-btn[aria-pressed='true'],
+.studio .ey-log-btn[data-copied='true'] {
+  color: #84dfb9;
+  background: #48dcb216;
+  border-color: #48dcb230;
+}
+.studio .ey-log-btn svg {
+  width: 11.5px;
+  height: 11.5px;
+  flex: none;
+}
+
+/* Memory timeline archive */
+.studio .ey-archive {
+  font-size: 13px;
+  color: #d0d0d8;
+}
+.studio .ey-archive details[open] > p,
+.studio .ey-archive article {
+  border-left: 1px solid #ffffff22;
+  padding: 3px 12px;
+  margin: 5px 6px;
+  animation: ey-open 0.18s ease;
+}
+
+.ey-spin {
+  animation: ey-spin 1.15s linear infinite;
+}
+@keyframes ey-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes ey-open {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+.studio .work-log[open] + .ey-steps {
+  display: none;
+}
+
+/* Keep the model introduction and answer readable. The request timeline
+   remains in the clock button while tool calls have one compact summary. */
+.studio .reply:has(.ey-report) .receipt .log-control :is(span, time) {
+  display: none;
+}
+.studio .reply:has(.ey-report) .receipt .log-control {
+  width: 28px;
+  min-width: 0;
+  padding-inline: 4px;
+  justify-content: center;
+}
+
+@media (max-width: 830px) {
+  .ey-folder span {
+    display: none;
+  }
+  .studio .ey-folder .icon {
+    min-width: 26px;
+  }
+}
+@media (max-width: 720px) {
+  .studio .ey-crew span {
+    display: none;
+  }
+  .studio .ey-folder button:first-child span {
+    max-width: 46px;
+  }
+}
+@media (max-width: 540px) {
+  .studio .ey-report {
+    max-width: 100%;
+  }
+  .studio .ey-report > section {
+    padding: 8px;
+  }
+  .studio .ey-report > summary {
+    gap: 2px 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio .ey-report *,
+  .studio .ey-archive *,
+  .studio .ey-steps *,
+  .ey-spin {
+    animation: none !important;
+    transition: none !important;
+  }
+}

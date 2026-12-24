@@ -1,0 +1,286 @@
+/* Plana · the photo and both encodes share a 16:9 world coordinate system.
+   The portrait file is the middle 2048px of the 3840px original from x=736. */
+.plana-stage {
+  --px: 0px;
+  --py: 0px;
+  --eye: 23%;
+  pointer-events: none;
+  position: fixed;
+  z-index: -3;
+  inset: 0;
+  background: #090910;
+  overflow: hidden;
+  contain: strict;
+}
+.plana-frame {
+  position: absolute;
+  height: max(91svh, 62vw);
+  aspect-ratio: 16/9;
+  left: 50%;
+  top: var(--eye);
+  transform: translate(
+    calc(-46% - var(--px)*0.25),
+    calc(-38% - var(--py)*0.25)
+  );
+  transition:
+    transform 1s cubic-bezier(0.18, 0.7, 0.25, 1),
+    opacity 0.54s,
+    left 0.7s,
+    top 0.7s;
+  mask-image: linear-gradient(transparent, #000 10% 78%, transparent 100%);
+  background: #090910;
+}
+.plana-frame img,
+.plana-frame picture,
+.plana-film {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.plana-film {
+  opacity: 0;
+  transition: opacity 0.64s ease;
+}
+.plana-film.playing {
+  opacity: 1;
+}
+.plana-film.tall {
+  width: 53.33333%;
+  left: 19.16667%;
+}
+@media (max-aspect-ratio: 4/5) {
+  .plana-frame picture {
+    width: 53.33333%;
+    left: 19.16667%;
+  }
+}
+.plana-light {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      #050611a6,
+      transparent 19%,
+      #0a0a1644 28%,
+      #090914b9 50%,
+      #090910ee 82%,
+      #090910
+    ),
+    radial-gradient(
+      ellipse 46% 30% at 50% 48%,
+      #0b091aae 5%,
+      #06071565 66%,
+      transparent
+    ),
+    radial-gradient(ellipse 20% 22% at 67% 20%, #ff799221, transparent),
+    linear-gradient(117deg, #09091384, #1e1e3864 47%, #2a1d3059 70%, #110f1d9c);
+}
+.resource-home[data-panel] .plana-light {
+  background:
+    linear-gradient(180deg, #0c0b18ab, transparent 31%, #0a0914d1 82%, #090910),
+    linear-gradient(120deg, #18183280, #211d3a58 37%, #1d172bd1 66%, #0b0b15);
+}
+.plana-stage::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    linear-gradient(100deg, transparent 45%, #ffdbe807 72%, transparent 77%),
+    repeating-linear-gradient(0deg, #f0e6ff05 0 1px, transparent 1px 4px);
+  opacity: 0.64;
+}
+.plana-depth {
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(transparent, #000 18%, #000 75%, transparent 98%);
+  transform: translate(var(--px), var(--py));
+  transition: transform 0.8s cubic-bezier(0.12, 0.68, 0.23, 1);
+}
+.plana-text {
+  position: absolute;
+  width: clamp(252px, 30vw, 610px);
+  aspect-ratio: 7/12;
+  height: auto;
+  top: clamp(50px, 10vh, 145px);
+  mask-image: linear-gradient(90deg, #000 16%, #0009 59%, transparent 96%);
+  opacity: 0.75;
+  animation: plana-track 17s ease-in-out infinite alternate paused;
+}
+.plana-text.before {
+  left: -1%;
+}
+.plana-text.after {
+  right: -1%;
+  top: 4%;
+  animation-duration: 14s;
+  animation-delay: -8s;
+  mask-image: linear-gradient(270deg, #000 16%, #0009 57%, transparent 96%);
+}
+.plana-registration {
+  position: absolute;
+  inset: 26% clamp(18px, 3vw, 70px) 18%;
+  opacity: 0.54;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.plana-registration i {
+  width: 22px;
+  height: 22px;
+  border-bottom: 1px solid #fce3f9;
+  border-left: 1px solid #fce3f9;
+}
+.plana-registration i:last-child {
+  transform: scaleX(-1);
+}
+.plana-registration i::before {
+  content: '';
+  display: block;
+  height: 4px;
+  width: 4px;
+  margin: 10px 0 0 7px;
+  background: #ff8ca8;
+}
+@keyframes plana-track {
+  0% {
+    transform: translate3d(-4%, -6%, 0);
+    opacity: 0.59;
+  }
+  39% {
+    opacity: 0.85;
+  }
+  65% {
+    opacity: 0.58;
+  }
+  100% {
+    transform: translate3d(2%, 6%, 0);
+    opacity: 0.79;
+  }
+}
+[data-motion='running'] .plana-text {
+  animation-play-state: running;
+}
+.plana-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.46s;
+  background: linear-gradient(105deg, #0b0a1526 10%, #0c0b185f 57%, #0b0a14ee);
+}
+.resource-home[data-panel] .plana-stage::after {
+  opacity: 1;
+}
+.resource-home[data-panel] .plana-frame {
+  left: 30%;
+  top: 38%;
+}
+.resource-home[data-panel] .plana-registration {
+  display: none;
+}
+.resource-home[data-panel] .plana-depth {
+  opacity: 0.4;
+}
+.resource-home:is([data-view='account'], [data-view='prices'])
+  .plana-stage::after {
+  background: linear-gradient(110deg, #0c0c17e6, #0b0b14f1 60%, #0d0c15cf);
+}
+.resource-home:is([data-view='account'], [data-view='prices']) .plana-frame {
+  left: 64%;
+  top: 32%;
+}
+.resource-home:is([data-view='account'], [data-view='prices']) .plana-depth {
+  visibility: hidden;
+}
+@media (orientation: portrait), (max-width: 600px) and (min-height: 520px) {
+  .plana-stage {
+    --eye: 31%;
+  }
+  .plana-frame {
+    height: max(111vw, min(92svh, 136vw));
+  }
+  .plana-light {
+    background:
+      linear-gradient(
+        180deg,
+        #0a0a16c9,
+        transparent 23%,
+        #09091217 33%,
+        #0a091385 46%,
+        #0a0913dc 62%,
+        #090910fc 89%
+      ),
+      radial-gradient(ellipse 45% 16% at 82% 32%, #fd788e22, transparent),
+      linear-gradient(118deg, #0d0d20aa, #22203d60 45%, #37233757);
+  }
+  .plana-registration {
+    display: none;
+  }
+  .plana-text {
+    top: 9%;
+    width: 54vw;
+    opacity: 0.65;
+  }
+  .plana-depth {
+    mask-image: linear-gradient(
+      transparent 5%,
+      #000 19%,
+      #0007 32%,
+      #000 42%,
+      transparent 55%
+    );
+  }
+  .plana-text.before {
+    left: -12%;
+  }
+  .plana-text.after {
+    right: -14%;
+    top: 13%;
+  }
+  .resource-home[data-panel] .plana-frame {
+    left: 50%;
+    top: 20%;
+  }
+  .resource-home[data-panel]:not([data-view='account'], [data-view='prices']) .plana-stage::after {
+    background: linear-gradient(
+      180deg,
+      #09091261 12%,
+      #0b0a16d6 40%,
+      #0b0a16ed
+    );
+  }
+  .resource-home:is([data-view='account'], [data-view='prices']) .plana-frame {
+    left: 50%;
+    top: 13%;
+  }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  .plana-stage {
+    --eye: 19%;
+  }
+  .plana-text {
+    width: 33vw;
+    opacity: 0.49;
+  }
+  .plana-registration {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plana-frame,
+  .plana-light,
+  .plana-stage::after,
+  .plana-depth {
+    transition: none;
+  }
+}
+@media (forced-colors: active), (prefers-contrast: more) {
+  .plana-stage {
+    display: none;
+  }
+}

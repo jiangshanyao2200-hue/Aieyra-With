@@ -1,0 +1,194 @@
+/* Keep the shortcuts anchored while the live readings update. */
+.resource-home:not([data-panel]) .actions .action-link {
+  border-radius: 15px;
+  transition:
+    color 0.2s,
+    background-color 0.23s,
+    box-shadow 0.26s,
+    transform 0.2s cubic-bezier(0.17, 0.85, 0.32, 1),
+    flex 0.32s;
+}
+.resource-home .actions .action-link:is(:hover, :focus-visible)::before,
+.resource-home
+  .actions
+  .action-link:is(:hover, :focus-visible)
+  + .action-link::before {
+  opacity: 0;
+}
+.resource-home :is(.signal-body, .caption strong) {
+  font-variant-numeric: tabular-nums;
+}
+.resource-home .signal-arrow svg {
+  transition: transform 0.22s;
+}
+.resource-home .signal-arrow:first-child:hover svg {
+  transform: translateX(-2px);
+}
+.resource-home .signal-arrow:last-child:hover svg {
+  transform: translateX(2px);
+}
+.portal-user-nav .portal-user-menu,
+.night-layout .choice-popup,
+.night-layout .studio-gate {
+  background: linear-gradient(145deg, #282432fc, #1b1829fa);
+  border: 1px solid #edd9ff27;
+  border-radius: 17px;
+  box-shadow:
+    0 20px 72px #07041188,
+    inset 0 1px #f6f4ff08;
+}
+.portal-user-nav .portal-user-menu {
+  transform-origin: top right;
+}
+.portal-user-nav .portal-user-menu :is(a, button) {
+  border-radius: 11px;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+@keyframes portal-menu-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
+    translate: 0 -6px;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+}
+@keyframes portal-menu-out {
+  from {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+  to {
+    opacity: 0;
+    scale: 0.96;
+    translate: 0 -5px;
+  }
+}
+@keyframes portal-reveal {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    translate: 0 8px;
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    translate: 0 0;
+  }
+}
+@keyframes portal-wake {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .night-layout .portal-topbar {
+    animation: portal-wake 0.48s ease-out;
+  }
+  .resource-home:not([data-panel]) .portal-mast h1 b {
+    animation: portal-reveal 0.7s cubic-bezier(0.16, 0.8, 0.27, 1) backwards;
+  }
+  .resource-home:not([data-panel]) .portal-mast h1 span {
+    animation: portal-reveal 0.74s 0.045s cubic-bezier(0.16, 0.8, 0.27, 1)
+      backwards;
+  }
+  .resource-home:not([data-panel]) .caption:not(:empty) {
+    animation: portal-wake 0.72s ease-out;
+  }
+  .resource-home:not([data-panel]) .actions .action-link {
+    animation: portal-wake 0.42s ease backwards;
+  }
+  .resource-home:not([data-panel]) .actions .action-link:nth-child(2) {
+    animation-delay: 0.04s;
+  }
+  .resource-home:not([data-panel]) .actions .action-link:nth-child(3) {
+    animation-delay: 0.08s;
+  }
+  .resource-home:not([data-panel]) .actions .action-link:nth-child(4) {
+    animation-delay: 0.12s;
+  }
+  .resource-home:not([data-panel]) .actions .action-link:nth-child(5) {
+    animation-delay: 0.16s;
+  }
+  .portal-user-nav .portal-user-menu:not([hidden]),
+  .studio-gate[open],
+  .night-layout .choice-popup[data-open],
+  .choice-popup[data-open] {
+    animation: portal-menu-in 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .portal-user-nav .portal-user-menu[data-closing='true'] {
+    pointer-events: none;
+    animation: portal-menu-out 0.14s cubic-bezier(0.4, 0, 1, 1) both;
+  }
+  .choice-popup[data-open] .choice-option:nth-child(-n + 8),
+  .portal-user-menu:not([hidden]) :is(button, a),
+  .ranking-row[open] dl {
+    animation: portal-wake 0.27s 0.045s ease-out backwards;
+  }
+  .studio-gate[open]::backdrop {
+    animation: portal-wake 0.18s ease-out;
+  }
+  .choice-control .choice-trigger svg {
+    transition: transform 0.24s cubic-bezier(0.16, 0.8, 0.23, 1);
+  }
+  .choice-popup .choice-option {
+    transition:
+      background-color 0.16s,
+      color 0.18s;
+  }
+}
+@media (max-width: 700px) {
+  .resource-home:not([data-panel]) .actions {
+    padding: 5px 2px;
+    border-radius: 20px;
+  }
+  .resource-home:not([data-panel]) .actions .action-link {
+    padding-inline: 2px;
+  }
+}
+@media (max-height: 440px) {
+  .resource-home:not([data-panel]) .actions {
+    padding-block: 1px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .choice-popup,
+  .choice-option,
+  .portal-user-menu,
+  .portal-user-menu *,
+  .studio-gate,
+  .studio-gate::backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portal-dialog[open],
+  .portal-panel [role='alert'] {
+    animation: portal-menu-in 0.24s cubic-bezier(0.18, 0.85, 0.22, 1);
+  }
+  .portal-dialog[open]::backdrop {
+    animation: portal-wake 0.2s ease-out;
+  }
+  .resource-home .actions .action-link svg {
+    transition: scale 0.21s ease-out, translate 0.21s ease-out;
+  }
+  .resource-home .actions .action-link:active svg {
+    scale: 0.9;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .resource-home .actions .action-link:is(:hover, :focus-visible) svg {
+    translate: 0 -2px;
+  }
+}

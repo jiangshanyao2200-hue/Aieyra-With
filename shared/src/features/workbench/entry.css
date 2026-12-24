@@ -1,0 +1,151 @@
+/* Entry states share the same focal point as the sign-in sheet. */
+.screen-state {
+  background:
+    radial-gradient(ellipse at 24% 21%, #6d4e8333, transparent 56%),
+    radial-gradient(ellipse at 75% 86%, #333b712e, transparent 50%);
+}
+.entry-progress,
+.entry-retry {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: 20px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 14px;
+}
+.entry-progress img {
+  border-radius: 50%;
+}
+.entry-retry a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.screen-state .sheet-body {
+  padding: clamp(18px, 4vw, 26px);
+}
+.screen-state .sheet-title {
+  margin-bottom: 16px;
+}
+.screen-state .sheet-foot {
+  margin-top: 22px;
+}
+.screen-state .sheet .inline-auth input:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 2px;
+}
+@keyframes entry-breathe {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes entry-appear {
+  from {
+    opacity: 0;
+    translate: 0 7px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes cloud-message {
+  0%,
+  18% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  40%,
+  86% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+@keyframes cloud-spark {
+  0%,
+  100% {
+    opacity: 0.56;
+    transform: scale(0.84) rotate(-8deg);
+  }
+  42% {
+    opacity: 1;
+    transform: scale(1) rotate(6deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .entry-progress img {
+    animation: entry-breathe 1.8s ease-in-out infinite;
+  }
+  .entry-progress,
+  .entry-retry,
+  .screen-state .inline-auth form {
+    animation: entry-appear 0.24s var(--eyra-curve) both;
+  }
+  .screen-state .sheet[open]:not([data-leaving])::backdrop {
+    animation: entry-backdrop 0.2s ease-out;
+  }
+  .screen-state .sheet-foot button,
+  .entry-retry .primary,
+  .cloud-hero .primary {
+    transition:
+      background-color 160ms,
+      transform 170ms var(--eyra-curve);
+  }
+  .screen-state .sheet-foot button:active,
+  .entry-retry .primary:active,
+  .cloud-hero .primary:active {
+    transform: scale(0.96);
+  }
+  .cloud-hero section > * {
+    animation: entry-appear 0.5s var(--eyra-curve) backwards;
+  }
+  .cloud-hero h1 {
+    animation-delay: 55ms;
+  }
+  .cloud-hero h2 {
+    animation-delay: 100ms;
+  }
+  .cloud-hero p {
+    animation-delay: 145ms;
+  }
+  .cloud-hero .primary,
+  .cloud-hero small {
+    animation-delay: 190ms;
+  }
+  .cloud-sketch .screen svg:last-child {
+    animation: cloud-spark 3.4s ease-in-out infinite;
+  }
+  .cloud-sketch .chat-sketch i {
+    transform-origin: left;
+    animation: cloud-message 5.6s var(--eyra-curve) infinite both;
+  }
+  .cloud-sketch .chat-sketch i:nth-of-type(2) {
+    animation-delay: 0.32s;
+  }
+  .cloud-sketch .chat-sketch i:nth-of-type(3) {
+    animation-delay: 0.64s;
+  }
+  .cloud-sketch:is(:hover, :focus-within),
+  .cloud-sketch:hover * {
+    animation-play-state: paused;
+  }
+}
+@keyframes entry-backdrop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

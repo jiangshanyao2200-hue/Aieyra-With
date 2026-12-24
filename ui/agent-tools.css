@@ -1,0 +1,205 @@
+/* Desktop only. Keep the controls small while preserving the full model label on focus. */
+.with-desktop .studio .engine-pair { gap: 5px; min-width: 0 }
+.with-desktop .studio .engine-pair .engine {
+  color:#d3d3d6; border:1px solid #ffffff1c; border-radius:11px;
+  background:#ffffff07; max-width:206px; min-width:42px;
+  gap:6px; height:34px; padding-inline:9px; font-weight:500;
+}
+.with-desktop .studio .engine-pair .engine svg:first-child { color:inherit; stroke-width:1.65 }
+.with-desktop .studio .engine-pair .engine svg:last-child { opacity:.57; width:12px }
+.with-desktop .studio .engine-pair .engine[aria-pressed=true] {
+  color:#fff; border-color:#ffffff36; background:#ffffff12;
+}
+/* Keep the shared website picker untouched. The desktop toolbar uses
+   short media labels and keeps the model and group in its tooltip. */
+.with-desktop .studio .engine-pair .engine[data-trigger=image] {
+  flex:none;justify-content:center;min-width:34px;gap:5px;
+}
+.with-desktop .studio .engine-pair .engine[data-trigger=image] span {display:none}
+.with-desktop .studio .engine-pair .engine[data-trigger=image]::after {content:"生图"}
+.with-desktop .studio .engine-pair .engine[data-trigger=image] svg:last-child {order:1}
+.with-desktop .studio .composer :is(.engine,.icon,.send),.eyra-dialog button,
+.with-desktop .with-titlebar button:not([data-view]) {
+  transition:color .16s,background-color .16s, border-color .18s, box-shadow .18s,transform .16s;
+}
+.with-desktop :is(.with-titlebar,.studio,.eyra-dialog) button:focus-visible {
+  outline:2px solid #f6f6f6cf; outline-offset:2px;
+}
+.with-desktop .studio .engine-pair .engine:enabled:is(:hover,[aria-expanded=true]),
+.with-desktop .studio .composer .icon:enabled:hover {
+  background-color:#ffffff19; border-color:#ffffff45; color:#fff;
+  box-shadow:inset 0 1px #ffffff12,0 2px 6px #0001;transform:translateY(-1px)
+}
+.with-desktop .studio .composer :is(.icon,.engine,.send):enabled:active,
+.eyra-dialog button:enabled:active{transform:scale(.97);transition-duration:.08s}
+#eyra-hover-hint {
+  position:fixed; z-index:2147483600; pointer-events:none;
+  max-width:min(320px,calc(100vw - 24px)); background:#212124fa; color:#f8f8fa;
+  padding:6px 10px; border:1px solid #ffffff24; border-radius:9px;
+  box-shadow:0 4px 20px #0005,inset 0 1px #ffffff0b; font-size:12px;
+  line-height:1.55; overflow-wrap:anywhere; animation:eyra-hint-in .13s ease-out;
+}
+@keyframes eyra-hint-in {from{opacity:0;transform:translateY(2px)}}
+@container(max-width:650px){
+  .with-desktop .studio .engine-pair .engine{height:32px;gap:4px;padding-inline:7px;font-size:12px}
+  .with-desktop .studio .engine-pair .engine svg:last-child{display:none}
+}
+@container (min-width:481px) and (max-width:565px), (max-width:362px){
+  .with-desktop .studio .engine-pair .engine[aria-pressed=false]{min-width:34px;justify-content:center}
+  .with-desktop .studio .engine-pair .engine[aria-pressed=false] span{display:none}
+}
+@container(max-width:615px){
+  .with-desktop .studio .engine-pair .engine[data-trigger=image]::after {display:none}
+  .with-desktop .studio .engine-pair .engine[data-trigger=image]{width:32px;min-width:32px;padding:0}
+  .with-desktop .studio .engine-pair .engine[data-trigger=image] svg:first-child{display:block}
+}
+@container(max-width:480px){
+  .with-desktop .studio .composer {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'attach' 'type' 'intent' 'foot';
+    gap: 5px;
+  }
+  .with-desktop .studio .composer .toolfoot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .with-desktop .studio .engine-pair {
+    grid-area: auto;
+    min-width: 0;
+  }
+  .with-desktop .studio .sendrow {
+    grid-area: auto;
+    align-self: center;
+  }
+}
+.eyra-dialog {
+  box-sizing:border-box; color-scheme:dark; color:#f7f7f8; background:linear-gradient(160deg,#29292b,#171718);
+  width:min(430px,calc(100vw - 36px)); padding:21px; max-height:calc(100dvh - 70px); overflow:auto;
+  border:1px solid #ffffff29; border-radius:23px; box-shadow:inset 0 1px #ffffff0a,0 28px 100px #0009;
+  margin:auto; font:14px/1.55 system-ui,sans-serif; text-align:left; overscroll-behavior:contain;
+}
+.eyra-dialog[open]{display:grid;gap:13px;animation:ev-show .2s cubic-bezier(.2,.8,.22,1)}
+.eyra-dialog::backdrop{background:#0007;backdrop-filter:blur(7px)}
+@keyframes ev-show{from{opacity:0;transform:translateY(6px) scale(.99)}}
+.eyra-dialog :is(header,footer,button,.ev-file,[role=status]){
+  display:flex; align-items:center; gap:7px; min-width:0
+}
+.eyra-dialog header{font-size:17px; gap:10px}
+.eyra-dialog header button{margin-left:auto;padding:7px;background:none}
+.eyra-dialog svg{height:16px;width:16px;stroke-width:1.7;flex-shrink:0}
+.eyra-dialog header>svg{height:20px;width:20px}
+.eyra-dialog button{
+  font:inherit;font-size:13px;line-height:1.3;border-radius:10px;border:0;cursor:pointer;
+  padding:9px 12px;color:#dedee1;background:#ffffff0b;justify-content:center
+}
+.eyra-dialog button:enabled:hover{color:white;background:#ffffff18}
+.eyra-dialog button:disabled{opacity:.46;cursor:default}
+.eyra-dialog label{display:grid;gap:6px;color:#c1c1c6;font-size:12px}
+.eyra-dialog p{color:#bebec3;line-height:1.7;font-size:13px;margin:0;overflow-wrap:anywhere}
+.eyra-dialog p[role=alert]{color:#f1d3bd}
+.eyra-dialog :is(.ev-prompt,.ev-file){white-space:pre-wrap;overflow-wrap:anywhere;max-height:14vh;overflow:auto}
+.eyra-dialog .ev-prompt{background:#0003;border-radius:10px;padding:10px 12px;font-size:13px}
+.eyra-dialog footer{justify-content:flex-end}
+.eyra-dialog button.ev-primary{font-weight:600;color:#131314;background:#f5f5f6}
+.eyra-dialog button.ev-primary:enabled:hover{background:#fff;color:#080808;box-shadow:0 2px 8px #0003}
+@media(prefers-reduced-motion:reduce){
+  #eyra-hover-hint,.eyra-dialog,.eyra-dialog *,.with-desktop .studio .composer button,
+  .with-desktop .with-titlebar button{transition:none!important;animation:none!important}
+  .with-desktop .studio .composer button,.eyra-dialog button{transform:none!important}
+}
+
+.ey-tools input[type=url]{font:13px/1.6 system-ui;color:#f4f4f6;border:1px solid #ffffff26;background:#11111391;border-radius:10px;padding:10px}
+.ey-tools input[type=url]:focus-visible{outline:1px solid #ffffffb0;outline-offset:1px}
+.with-desktop .studio .ey-folder .ey-extra[aria-pressed=true]{background:#ffffff15;color:white;border-radius:9px}
+.with-desktop .studio .ey-folder .icon:hover{color:white}
+.with-desktop .studio .ey-folder .icon.ey-extra{flex:none}
+
+.with-desktop .studio .ey-folder .icon.ey-mode {
+  font:550 11px/1 var(--eyra-ui);letter-spacing:.015em;gap:4px;
+  border-radius:9px;height:30px;padding:0 7px;margin-right:2px;
+  color:#bbbbc0;background:#ffffff08;border:1px solid #ffffff13;
+}
+.with-desktop .studio .ey-folder .icon.ey-mode[aria-pressed=true]{color:#f7f7f8;background:#ffffff10}
+.with-desktop .studio .ey-folder .icon.ey-mode:hover{background:#ffffff1d;color:white}
+.with-desktop .studio .ey-folder .ey-mode span{display:inline-block;font-size:11px}
+.with-desktop .studio .ey-folder .ey-mode svg{width:13px;height:13px}
+.with-desktop #with-account .with-popover .with-sign-out:hover{color:#ffb5b2}
+@container(max-width:720px){
+  .with-desktop .studio .ey-folder .icon.ey-mode{padding:0 6px}
+  .with-desktop .studio .ey-folder .icon.ey-mode svg{display:none}
+}
+@container(max-width:545px){
+  .with-desktop .studio .ey-folder .icon:not(.ey-mode) span{display:none}
+  .with-desktop .studio .ey-folder .icon.ey-mode{min-width:32px;font-size:10px;padding:0 4px}
+}
+
+
+/* Align the conversation controls with the edge of the history drawer. */
+.with-desktop .studio main:has(> .agent-rail) {--rail:52px;padding-inline-start:var(--rail)}
+.with-desktop .studio:not([data-phone],[data-drawer-rail]) #workspace-menu .brand-row {display:none}
+.with-desktop .studio:not([data-phone],[data-drawer-rail]) #workspace-menu .new-chat {width:100%;margin-right:0}
+.with-desktop .studio main > .agent-rail{
+  position:absolute;inset:0 auto 0 0;z-index:3;width:var(--rail);padding:12px 3px 11px;
+  display:flex;flex-direction:column;align-items:center;gap:6px;color:#a5a5ac;
+  border-inline-end:1px solid #ffffff0e;
+  background:linear-gradient(180deg,#ffffff03,transparent 33%,#ffffff03);
+  container-type:size;container-name:agent-rail;
+}
+.with-desktop .agent-rail button {
+  display:inline-flex;align-items:center;justify-content:center;background:none;color:inherit;
+  border:none;min-height:0;flex:none;padding:0;width:34px;height:34px;border-radius:10px;
+  transition:color .18s,background .18s,transform .18s;
+}
+.with-desktop .agent-rail button:enabled:hover {background:#ffffff12;color:#fff}
+.with-desktop .agent-rail button:enabled:active{transform:scale(.94)}
+.with-desktop .agent-rail button.rail-remove:enabled:hover{background:#ff6e6e12;color:#ffacac}
+.with-desktop .agent-rail button>svg{width:17px;height:17px;stroke-width:1.65}
+.with-desktop .rail-subject{
+  flex:1;display:flex;min-height:0;align-items:center;flex-direction:column;gap:16px;
+  padding-block:10px 0;max-width:100%;overflow:hidden;
+}
+.with-desktop .rail-subject::after {content:'';flex:1;width:1px;background:linear-gradient(#ffffff20,#ffffff04)}
+.with-desktop .agent-rail h1{
+  writing-mode:vertical-rl;text-orientation:mixed;overflow:hidden;text-overflow:ellipsis;
+  max-height:88%;white-space:nowrap;margin:0;font-weight:510;font-size:13px;letter-spacing:.09em;
+  line-height:1.5;color:#d5d5da;cursor:default;
+}
+.with-desktop .agent-rail .rail-usage{
+  height:auto;width:100%;padding:9px 0;flex-direction:column;gap:15px;border-radius:14px;
+  font-variant-numeric:tabular-nums;
+}
+.with-desktop .rail-gauge{display:flex;flex-direction:column;align-items:center;gap:3px}
+.with-desktop .rail-gauge svg{width:33px;height:33px;fill:none;stroke:#ffffff1c;stroke-width:2.2}
+.with-desktop .rail-gauge circle+circle{stroke:currentColor;stroke-linecap:round;transition:stroke-dasharray .45s ease}
+.with-desktop .rail-gauge b{font:540 10px/33px var(--eyra-ui);margin-top:-36px;color:#f1f1f2;letter-spacing:-.025em}
+.with-desktop .rail-gauge small{font:460 10px/1.2 var(--eyra-ui)}
+.with-desktop .rail-usage[data-high] .rail-gauge:first-child{color:#ffd299}
+.with-desktop .studio main:has(> .agent-rail) > .feed .read{padding-top:17px}
+@container agent-rail (max-height:405px){
+  .with-desktop .agent-rail .rail-usage{gap:10px;padding:4px 0}
+  .with-desktop .rail-gauge svg{display:none}
+  .with-desktop .rail-gauge b{margin:0;line-height:1.3}
+  .with-desktop .rail-subject{padding-top:0}
+}
+@container (max-width:750px){.with-desktop .studio main:has(> .agent-rail){--rail:45px}}
+.with-desktop .agent-budget{display:grid;gap:10px;margin:12px 0 20px;color:#ececf0}
+.with-desktop .agent-budget>div{display:flex;align-items:center;gap:8px}
+.with-desktop .agent-budget input{border-radius:10px;background:#ffffff06;border:1px solid #ffffff25;padding:9px 12px;min-width:0;flex:1;color:white;font-size:15px;font-variant-numeric:tabular-nums}
+.with-desktop .agent-budget input:focus{outline:1px solid #fff9}
+.with-desktop .agent-budget input[aria-invalid=true]{border-color:#ef988c}
+.with-desktop .agent-budget button{background:#eee;color:#141416;font-size:12px;border-radius:9px;padding:8px 14px;border:0;transition:background .16s}
+.with-desktop .agent-budget small,.with-desktop .agent-budget span{font-size:12px;color:#aaaab3}
+.with-desktop .agent-budget .agent-presets{flex-wrap:wrap;gap:6px}
+.with-desktop .agent-presets button{color:#c8c8ce;background:#ffffff0c;padding:6px;flex:1}
+.with-desktop .agent-presets button:enabled:hover{background:#ffffff20}
+.with-desktop .agent-presets button[aria-pressed=true]{color:white;background:#ffffff20;box-shadow:inset 0 0 0 1px #ffffff4a}
+
+.with-desktop .studio[data-drawer-rail] {position:relative;display:block}
+.with-desktop .studio[data-drawer-rail] main{height:100%}
+.with-desktop .studio[data-drawer-rail] .shade {position:absolute;display:block;z-index:4}
+.with-desktop .studio[data-drawer-rail] #workspace-menu {
+  position:absolute;inset:0 auto 0 0;z-index:5;transform:translateX(-100%);visibility:hidden;
+}
+.with-desktop .studio[data-drawer-rail].drawer #workspace-menu{transform:none;visibility:visible}

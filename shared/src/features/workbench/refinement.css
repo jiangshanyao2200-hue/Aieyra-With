@@ -1,0 +1,25 @@
+.studio .wb-dashboard{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border-radius:11px;color:#e6dfef;font-size:13px}
+.studio .wb-dashboard svg{width:16px;height:16px}
+.studio .wb-dashboard:hover{background:#ffffff10}
+.studio .reply .receipt{display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:3px;max-width:calc(100% - var(--inset));min-width:0;white-space:nowrap;margin-block:4px 0;transition:opacity .16s ease,transform .22s cubic-bezier(.22,.75,.28,1)}
+.studio .reply .receipt .plain{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;gap:5px;min-width:29px;min-height:29px;border-radius:9px;transition:color .16s,background .16s,transform .16s}
+.studio .reply .receipt .plain:hover,.studio .receipt .plain[aria-expanded=true]{background:#dbbdff15;color:#fcd2eb}
+.studio .reply .receipt .plain:active{transform:scale(.94)}
+.studio .reply .receipt .log-control time{font-size:11px;color:#bcb6d3;font-variant-numeric:tabular-nums}
+.studio .reply .receipt[data-expanded=true],.studio .exchange:hover .reply .receipt{opacity:1;transform:none;pointer-events:auto}
+.studio .reply .detail-sheet{margin:6px 0 4px var(--inset);width:fit-content;max-width:calc(100% - var(--inset));padding:9px 13px;border-radius:13px;border:1px solid #e2d7ff1a;background:#1d192b91;animation:detail-out .24s cubic-bezier(.18,.76,.2,1)}
+.studio .token-sheet{font-size:12px;color:#c9c3d9;display:flex;gap:13px;flex-wrap:wrap}
+.studio .token-sheet b{font-weight:500;color:#fcecff;font-variant-numeric:tabular-nums}
+.studio .work-log summary time{font-size:11px;color:#beb6d0}
+.studio .work-log.detail-sheet ol{margin-top:4px}
+.studio .usage-summary{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+@keyframes detail-out{from{opacity:0;transform:translateY(-4px)}}
+@media(max-width:400px){.studio .reply .receipt .log-control span{display:none}.studio .reply .receipt{gap:1px}}
+@media(prefers-reduced-motion:reduce){.studio .reply .detail-sheet{animation:none}.studio .reply .receipt,.studio .reply .receipt .plain{transition:none}}
+.studio .wb-usage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 7px;padding:14px;margin-block:12px;background:#afa5e80d;border:1px solid #d8cfff19;border-radius:15px;font-variant-numeric:tabular-nums}
+.studio .wb-usage-grid span{display:block;font-size:12px;color:#bcb7cd}
+.studio .wb-usage-grid b{font-size:15px;font-weight:500;white-space:nowrap}
+.studio .wb-usage-grid .wb-hit{grid-column:1/-1;display:flex;align-items:center;gap:12px;color:#9ae8cc}
+.studio .wb-usage-grid .wb-hit progress{height:5px;accent-color:#9ae8cc;flex:1;margin:0}
+.studio .wb-usage-grid .wb-hit b{font-size:12px}
+.studio .token-sheet strong{font-weight:500;color:#9ae8cc}

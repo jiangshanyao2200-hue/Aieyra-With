@@ -1,0 +1,85 @@
+.studio .ey-start {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  animation: ey-in 0.36s ease-out;
+  max-width: 100%;
+  padding: 12px 0 2px;
+}
+.studio .ey-brief,
+.studio .ey-client-row,
+.studio .ey-connections button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.studio .ey-brief svg,
+.studio .ey-connections svg {
+  height: 15px;
+  width: 15px;
+  color: #d3d3d7;
+  flex-shrink: 0;
+}
+.studio .ey-brief {
+  color: #e4e4e7cc;
+  background: transparent;
+  border: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.studio button.ey-brief:hover {
+  color: #fff;
+}
+.studio .ey-client-row {
+  padding: 15px 0;
+  margin-bottom: 9px;
+  border-bottom: 1px solid #ffffff20;
+}
+.ey-client-row > div {
+  margin-right: auto;
+}
+.studio .ey-connections small {
+  display: block;
+  font-size: 12px;
+  color: #bfbfc4;
+  line-height: 1.65;
+}
+.studio .ey-connections small svg {
+  display: inline;
+  vertical-align: middle;
+  margin-right: 5px;
+}
+.studio .ey-connections .sheet-foot {
+  flex-wrap: wrap;
+}
+.studio .ey-connections .primary svg {
+  color: inherit;
+}
+@keyframes ey-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+@media (max-width: 630px) {
+  .studio .ey-start {
+    gap: 7px;
+    padding-top: 6px;
+  }
+  .studio .ey-brief {
+    font-size: 11px;
+  }
+}
+@media (max-height: 485px) {
+  .studio .ey-start {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio .ey-start {
+    animation: none;
+    transition: none;
+  }
+}

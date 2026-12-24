@@ -1,0 +1,396 @@
+.with-titlebar .with-leading {
+  --seal: 25px;
+  --inset: 14px;
+  --gap: 8px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  width: min(100%, clamp(228px, 18vw, 268px));
+  min-width: 0;
+  padding-right: 10px;
+}
+.with-titlebar .with-leading[data-view='canvas'] {
+  width: min(100%, clamp(304px, 28vw, 394px));
+}
+.with-leading .with-logo-space {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+}
+.with-leading .with-wordmark {
+  gap: var(--gap);
+  padding-left: var(--inset);
+  font-size: 18px;
+  color: #fafafa;
+  line-height: 1.12;
+}
+.with-leading .with-mark {
+  display: grid;
+  place-items: center;
+  width: var(--seal);
+  height: var(--seal);
+}
+.with-leading .with-mark svg,
+.with-leading .with-mark img {
+  width: 100%;
+  height: 100%;
+}
+.with-leading .with-mark img[hidden] {
+  display: none;
+}
+.with-leading .with-script {
+  display: block;
+  letter-spacing: -0.045em;
+  transform-origin: left center;
+  transition: transform 0.26s cubic-bezier(0.22, 0.78, 0.16, 1);
+}
+.with-leading .with-script i {
+  font-size: 0.96em;
+  letter-spacing: -0.035em;
+  color: #d6d6d9;
+}
+.with-leading .with-logo-space canvas {
+  height: 100%;
+  width: 224px;
+  max-width: none;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 4%,
+    #000 92%,
+    transparent
+  );
+}
+.with-logo-space[data-timed] .with-script {
+  transform: translateY(-8px) scale(0.84);
+}
+.with-activity {
+  position: absolute;
+  top: calc(50% + 1px);
+  left: calc(var(--inset) + var(--seal) + var(--gap));
+  color: #c7c7cc;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font:
+    11px/15px system-ui,
+    'Microsoft YaHei UI',
+    sans-serif;
+  letter-spacing: normal;
+  animation: with-rise 0.22s ease-out;
+}
+.with-activity time {
+  color: #efeff1;
+  font:
+    11px/1.12 Consolas,
+    ui-monospace,
+    monospace;
+  font-variant-numeric: tabular-nums;
+  padding-left: 8px;
+  border-left: 1px solid #ffffff30;
+}
+.with-titlebar nav[aria-label] {
+  display: flex;
+  gap: 1px;
+  padding: 3px;
+  transform: none;
+  transition: padding 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.with-titlebar nav[aria-label] button.with-nav-emerge {
+  animation: with-nav-emerge 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc((var(--nav-i, 1) - 1) * 65ms);
+}
+@keyframes with-nav-emerge {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.88);
+    max-width: 0;
+    padding-inline: 0;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    max-width: 140px;
+  }
+}
+.with-titlebar nav[aria-label] button {
+  min-width: 32px;
+  height: 27px;
+  padding: 0 9px;
+  position: relative;
+  font:
+    520 12.5px/1.2 system-ui,
+    sans-serif;
+  letter-spacing: -0.015em;
+  gap: 0;
+}
+.with-titlebar nav[aria-label] button span {
+  display: block;
+  overflow: hidden;
+  max-width: 0;
+  opacity: 0;
+  white-space: nowrap;
+  transition:
+    max-width 0.26s ease,
+    margin 0.26s ease,
+    opacity 0.18s ease;
+}
+.with-titlebar nav[aria-label] button[aria-pressed='true'] {
+  color: white;
+  background: linear-gradient(175deg, #3c3c3f, #2b2b2d);
+  box-shadow:
+    0 1px 4px #0004,
+    inset 0 1px #ffffff17;
+}
+.with-titlebar nav[aria-label] button[aria-pressed='true'] span {
+  margin-left: 6px;
+  opacity: 1;
+  max-width: 88px;
+}
+.with-titlebar nav button[data-running]::after {
+  position: absolute;
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px #ffffffb0;
+  top: 5px;
+  right: 5px;
+  animation: with-tip 1.65s ease-in-out infinite alternate;
+}
+.with-titlebar nav button[aria-pressed='true'] {
+  text-shadow: 0 1px 2px #0004;
+}
+.with-titlebar nav svg {
+  width: 15px;
+  height: 15px;
+}
+.with-desktop .studio #workspace-menu {
+  padding-top: 12px;
+}
+@media (min-width: 801px) {
+  .with-desktop .studio #workspace-menu {
+    position: relative;
+  }
+}
+.with-desktop #workspace-menu .brand-row {
+  position: absolute;
+  top: 12px;
+  right: 13px;
+  width: 40px;
+  height: 45px;
+  margin: 0;
+  padding: 0;
+  justify-content: center;
+  z-index: 1;
+}
+.with-desktop #workspace-menu .brand-row .wordmark {
+  display: none;
+}
+.with-desktop #workspace-menu .new-chat {
+  width: calc(100% - 44px);
+  margin-right: 44px;
+}
+.with-desktop .studio .topline .title h1 {
+  font-weight: 550;
+}
+.with-desktop .studio .work-heading > time,
+.with-desktop .studio .work-heading > small {
+  font-size: 11.5px;
+  color: #adadb5;
+  font-variant-numeric: tabular-nums;
+}
+.with-desktop .studio .work-heading > strong {
+  max-width: min(52vw, 420px);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+@keyframes with-tip {
+  to {
+    opacity: 0.52;
+  }
+}
+@keyframes with-rise {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+@media (max-width: 760px) {
+  .with-titlebar .with-leading {
+    --seal: 23px;
+    --gap: 6px;
+    --inset: 9px;
+  }
+  .with-leading .with-wordmark {
+    font-size: 16px;
+  }
+  .with-titlebar .with-window button {
+    width: 32px;
+  }
+  .with-window:before {
+    margin: 0 3px;
+  }
+  .with-leading .with-logo-space canvas {
+    width: 166px;
+  }
+  .with-titlebar nav[aria-label] button {
+    min-width: 28px;
+    padding: 0 6px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 600px) {
+  .with-desktop .with-titlebar {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+
+  .with-leading .with-script i,
+  .with-logo-space[data-timed] .with-script {
+    display: none;
+  }
+  .with-leading .with-logo-space canvas {
+    width: 110px;
+  }
+  .with-activity {
+    left: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    flex-direction: column;
+    gap: 1px;
+    animation: none;
+  }
+  .with-activity time {
+    border: 0;
+    padding: 0;
+  }
+  .with-titlebar .with-leading {
+    max-width: 166px;
+  }
+  .with-desktop .with-titlebar .with-enter,
+  .with-checking {
+    font-size: 11px;
+    padding: 4px;
+    margin-right: 3px;
+  }
+}
+@media (max-width: 445px) {
+  .with-titlebar nav[aria-label] button {
+    min-width: 24px;
+    padding-inline: 4px;
+    font-size: 11px;
+  }
+  .with-titlebar nav[aria-label] button[aria-pressed='true'] span {
+    margin-left: 3px;
+  }
+
+  .with-titlebar .with-leading {
+    --inset: 6px;
+    --seal: 22px;
+    padding-right: 3px;
+  }
+  .with-activity {
+    left: 32px;
+    font-size: 10px;
+  }
+  .with-activity time {
+    font-size: 10px;
+  }
+}
+@media (max-width: 396px) {
+  .with-titlebar .with-window button {
+    width: 28px;
+  }
+  .with-profile .face {
+    width: 24px;
+    height: 24px;
+  }
+}
+@media (max-width: 372px) {
+  .with-titlebar .with-window button {
+    width: 24px;
+  }
+  .with-titlebar nav[aria-label] button[aria-pressed='true'] span {
+    display: none;
+  }
+  .with-activity {
+    font-size: 9px;
+  }
+  .with-activity time {
+    font-size: 9px;
+  }
+}
+@media (max-width: 349px) {
+  .with-titlebar .with-window:before {
+    display: none;
+  }
+  .with-desktop:not(.with-web) .with-titlebar .with-enter {
+    font-size: 10px;
+  }
+  .with-titlebar .with-window button {
+    width: 22px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .with-activity,
+  .with-titlebar nav button[data-running]::after,
+  .with-titlebar nav[aria-label] button.with-nav-emerge {
+    animation: none;
+  }
+}
+
+.with-titlebar .with-leading {
+  position: relative;
+}
+.with-browser {
+  position: absolute;
+  inset: 0 auto 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  max-width: calc(100% - 8px);
+  font:
+    12px/1.3 system-ui,
+    sans-serif;
+  color: #ceced2;
+  animation: with-rise 0.18s 0.2s backwards;
+}
+.with-browser span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.with-titlebar .with-browser button {
+  padding: 0;
+  height: 28px;
+  width: 29px;
+  flex: none;
+  border-radius: 8px;
+}
+.with-site {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  background: radial-gradient(80% 110% at 70% 100%, #212125, #101012);
+  color: #aaaab0;
+  font:
+    13px/1.5 system-ui,
+    sans-serif;
+}
+.with-site button {
+  cursor: pointer;
+  border: 1px solid #ffffff26;
+  background: #ffffff0d;
+  color: white;
+  border-radius: 9px;
+  padding: 6px 12px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .with-browser {
+    animation: none;
+  }
+}

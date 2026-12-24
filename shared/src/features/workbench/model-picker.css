@@ -1,0 +1,186 @@
+/* The Agent and Workspace share the same catalog, detail page and keyboard path. */
+dialog.sheet.model-sheet {
+  --picker-fg: #f3f3f5;
+  --picker-muted: #a5a5ae;
+  --picker-line: #ffffff14;
+  --picker-ease: cubic-bezier(.2,.75,.25,1);
+  color: var(--picker-fg);
+  background: #1b1b1e;
+  border: 1px solid #ffffff26;
+  border-radius: 18px;
+  box-shadow: 0 16px 60px #0007, 0 3px 10px #0003, inset 0 1px #ffffff08;
+  font-variant-numeric: tabular-nums;
+}
+dialog.sheet.model-sheet[data-attached=false] { transform-origin: center; }
+dialog.sheet.model-sheet::backdrop { background: #0505074a; backdrop-filter: blur(2px); }
+dialog.sheet.model-sheet .sheet-body { padding: 14px; scrollbar-width: thin; }
+dialog.model-sheet .sheet-title { margin: 0 0 11px 5px; }
+dialog.model-sheet .sheet-title h2 { font-size: 15px; letter-spacing: .01em; font-weight: 560; }
+dialog.model-sheet .sheet-title .icon { width: 30px; height: 30px; border-radius: 9px; color: var(--picker-muted); }
+dialog.model-sheet button { font-family: inherit; }
+dialog.model-sheet button:focus-visible {
+  outline: 1px solid #ffffffbe;
+  outline-offset: -2px;
+}
+dialog.model-sheet .model-find {
+  background: #11111499;
+  color: var(--picker-muted);
+  border: 1px solid var(--picker-line);
+  box-shadow: none;
+  border-radius: 10px;
+  gap: 8px;
+}
+dialog.model-sheet .model-find:focus-within { border-color: #ffffff48; background: #101013; }
+dialog.model-sheet .model-find input { font-size: 13px; color: var(--picker-fg); }
+dialog.model-sheet .model-find input::placeholder { color: #93939d; }
+dialog.model-sheet .catalog { gap: 10px; height: min(336px, max(165px, var(--available) - 118px)); }
+dialog.model-sheet .groups, dialog.model-sheet .results, dialog.model-sheet .setting-fields {
+  scrollbar-width: thin;
+  scrollbar-color: #ffffff25 transparent;
+  overscroll-behavior: contain;
+}
+dialog.model-sheet .catalog .groups {
+  padding-right: 9px;
+  gap: 3px;
+  border-color: var(--picker-line);
+}
+dialog.model-sheet .groups .group-section-label {
+  color: var(--picker-muted);
+  font-size: 11px;
+  font-weight: 520;
+  letter-spacing: .06em;
+  padding: 10px 9px 4px;
+}
+dialog.model-sheet .groups button, dialog.model-sheet .results .result {
+  background: transparent;
+  border: 1px solid transparent;
+  color: #dedee3;
+  border-radius: 10px;
+}
+dialog.model-sheet .catalog .groups button { padding: 8px 9px; }
+dialog.model-sheet .catalog .group-intro { row-gap: 2px; }
+dialog.model-sheet .group-intro b, dialog.model-sheet .result-head span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+dialog.model-sheet .group-intro b, dialog.model-sheet .choice b { font-size: 13px; font-weight: 510; }
+dialog.model-sheet :is(.group-intro small,.group-intro em,.group-note,.choice small,.setting-back small,.setting-row b) {
+  color: var(--picker-muted);
+}
+dialog.model-sheet .groups .group-intro small {
+  -webkit-line-clamp: 1;
+  font-size: 11px;
+}
+dialog.model-sheet .catalog :is(.group-intro em,.result-head small,.favorites small) {
+  color: #bcbcc4;
+  font-size: 10.5px;
+  line-height: 1.5;
+  background: #ffffff0a;
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+dialog.model-sheet .catalog .manage-pool-btn {
+  border: 0;
+  color: #bebec6;
+  border-radius: 9px;
+  justify-content: flex-start;
+  font-size: 12px;
+}
+dialog.sheet.model-sheet .catalog .result-head {
+  min-height: 33px;
+  background: #1b1b1e;
+  font-size: 12px;
+  font-weight: 500;
+  color: #b9b9c1;
+  padding: 4px 10px 7px;
+}
+dialog.model-sheet .catalog .choice { padding: 10px; min-height: 43px; }
+dialog.model-sheet .choice > svg, dialog.model-sheet .capabilities { color: #aeafb9; }
+dialog.model-sheet .choice[aria-pressed=true] > svg { color: #fff; }
+dialog.model-sheet .catalog .star { color: #95959e; }
+dialog.model-sheet .catalog .star[aria-pressed=true], dialog.model-sheet .favorites svg { color: #e8d0a0; }
+dialog.model-sheet .catalog .star[aria-pressed=true] svg { fill: currentColor; }
+dialog.model-sheet :is(.groups button,.result,.setting-back,.setting-row button,.sheet-title .icon):hover {
+  background: #ffffff0c;
+  color: #fff;
+}
+dialog.model-sheet .catalog .target { background: #ffffff09; border-color: #ffffff2c; }
+dialog.sheet.model-sheet .catalog .groups button[aria-pressed=true],
+dialog.sheet.model-sheet .catalog .result:has(.choice[aria-pressed=true]),
+dialog.sheet.model-sheet .setting-row button[aria-pressed=true] {
+  background: #ffffff12;
+  color: #fff;
+  border-color: #ffffff24;
+}
+dialog.model-sheet .setting-page { gap: 18px; }
+dialog.model-sheet .setting-back { background: #ffffff06; color: #f3f3f6; border-radius: 11px; padding: 11px; }
+dialog.model-sheet .setting-back strong { font-size: 14px; }
+dialog.model-sheet .setting-fields { gap: 18px; }
+dialog.model-sheet .setting-fields p { color: var(--picker-muted); }
+dialog.model-sheet .setting-row button {
+  border: 1px solid var(--picker-line);
+  background: #ffffff04;
+  color: #c5c5ce;
+  border-radius: 9px;
+  height: 36px;
+  font-size: 12.5px;
+  min-width: 58px;
+  padding-inline: 10px;
+  white-space: nowrap;
+}
+dialog.model-sheet .setting-row[aria-label="上下文预算"] > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+}
+dialog.model-sheet .setting-page .sheet-foot { border-top: 1px solid var(--picker-line); padding-top: 12px; }
+dialog.sheet.model-sheet .sheet-foot button.primary {
+  border-radius: 10px;
+  height: 36px;
+  background: #f2f2f4;
+  color: #141416;
+  border: 0;
+  box-shadow: none;
+  font-size: 13px;
+  padding-inline: 16px;
+}
+dialog.model-sheet .sheet-foot button.primary:focus-visible { outline-color: #111; }
+@media (max-width: 620px) {
+  dialog.sheet.model-sheet .sheet-body { padding: 11px; }
+  dialog.model-sheet .catalog { height: min(410px, 52dvh); }
+  dialog.model-sheet .catalog .groups {
+    flex-direction: row;
+    gap: 6px;
+    padding: 0 0 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  dialog.model-sheet .groups .group-section-label { display: none; }
+  dialog.model-sheet .catalog .groups button { background: #ffffff06; border-color: var(--picker-line); }
+  dialog.model-sheet .group-note { display: none; }
+  dialog.model-sheet .result-head span:first-child { flex: initial; }
+  dialog.model-sheet .setting-row button { padding-inline: 4px; font-size: 12px; }
+}
+@media (max-width: 400px) {
+  dialog.model-sheet .setting-row[aria-label="上下文预算"] > div { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog.sheet.model-sheet[open]:not([data-leaving]) { animation: model-sheet-in .2s var(--picker-ease); }
+  dialog.model-sheet .setting-page, dialog.model-sheet .catalog { animation: model-page-in .22s var(--picker-ease); }
+  dialog.model-sheet .results { animation: model-results-in .16s var(--picker-ease); }
+  dialog.model-sheet :is(.result,button,.model-find) {
+    transition: background-color .16s, border-color .16s, color .16s, transform .17s var(--picker-ease);
+  }
+  dialog.model-sheet .choice:hover > svg:last-child { transform: translateX(1.5px); }
+  dialog.model-sheet .star:hover { transform: scale(1.1); }
+  dialog.model-sheet .star:active { transform: scale(.92); }
+  dialog.model-sheet .setting-back svg, dialog.model-sheet .choice > svg { transition: transform .16s var(--picker-ease); }
+  dialog.model-sheet .setting-back:hover svg { transform: translateX(-2px); }
+}
+@keyframes model-sheet-in { from { opacity: 0; transform: translateY(7px) scale(.985); } }
+@keyframes model-page-in { from { opacity: 0; transform: translateX(6px); } }
+@keyframes model-results-in { from { opacity: 0; transform: translateY(3px); } }
+@media (prefers-reduced-motion: reduce) {
+  dialog.sheet.model-sheet, dialog.sheet.model-sheet::backdrop, dialog.sheet.model-sheet * { animation: none; transition: none; }
+}

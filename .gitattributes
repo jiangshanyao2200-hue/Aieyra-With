@@ -1,0 +1,7 @@
+* -text
+*.go diff=golang
+*.png binary
+*.mp4 binary
+*.woff2 binary
+*.avif binary
+*.webp binary

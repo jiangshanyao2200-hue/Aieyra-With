@@ -1,0 +1,94 @@
+/* Locally served variable fonts. Additional Chinese glyphs load only in the reader. */
+@font-face {
+  font-family: 'Eyra Manrope';
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/static/font/eyra-manrope-latin.329682cb3484.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2212;
+}
+@font-face {
+  font-family: 'Eyra Manrope';
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/static/font/eyra-manrope.30b83738add8.woff2') format('woff2');
+  unicode-range:
+    U+0100-0113, U+0116-012B, U+012E-0131, U+0134-0137, U+0139-013E,
+    U+0141-0148, U+014A-014D, U+0150-017E, U+0192, U+01A0-01A1, U+01AF-01B0,
+    U+0218-021B, U+0259, U+02C6-02C7, U+02D8-02DD, U+0374-0375, U+037E,
+    U+0384-038A, U+038C, U+038E-03A1, U+03A3-03CE, U+0400-045F, U+0490-0491,
+    U+04AE-04AF, U+04BA-04BB, U+04E8-04E9, U+1E80-1E85, U+1E9E, U+1EA0-1EF9,
+    U+2070, U+2074-2079, U+2080-2089, U+20A3, U+20A9-20AB, U+20AE, U+20B1,
+    U+20B4, U+20B9-20BA, U+20BD, U+20BF, U+2116, U+2122, U+2190-2193, U+21B5,
+    U+2202, U+2205, U+220F, U+2211, U+2215, U+221A, U+221E, U+222B, U+2248,
+    U+2260, U+2264-2265, U+25CA, U+E001-E003, U+E007-E009, U+FB01-FB02;
+}
+@font-face {
+  font-family: 'Eyra Sans';
+  font-weight: 380 720;
+  font-display: swap;
+  src: url('/static/font/eyra-ui-sc.e68a00982844.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Eyra Reading';
+  font-weight: 380 720;
+  font-display: swap;
+  src: url('/static/font/eyra-chat-sc.81521cc569ba.woff2') format('woff2');
+}
+:root {
+  --eyra-ui:
+    'Eyra Manrope', 'Eyra Sans', 'PingFang SC', 'Microsoft YaHei UI',
+    'Noto Sans CJK SC', sans-serif;
+  --eyra-reading:
+    'Eyra Manrope', 'Eyra Sans', 'Eyra Reading', 'PingFang SC',
+    'Microsoft YaHei UI', sans-serif;
+  --eyra-sheen: linear-gradient(
+    128deg,
+    #fafaff12 0%,
+    #dcd7ff06 38%,
+    #fff3 170%
+  );
+  --eyra-panel: linear-gradient(121deg, #4c496678, #29283d73 53%, #4948625e);
+  --eyra-pop: linear-gradient(133deg, #37354dd9, #201f34e8 60%, #25243ce3);
+  --eyra-rim: #e2e2ff36;
+  --eyra-shade:
+    inset 0 1px 0 #ffffff1a, inset 1px 0 0 #f5f5ff08, inset 0 -1px 0 #d9cdff09,
+    0 12px 38px -18px #07041880;
+  --eyra-lift: inset 0 1px 0 #fff3, 0 14px 44px -15px #080417a0;
+  --eyra-frost: blur(22px) saturate(1.28);
+  --eyra-light: #e3ddff;
+  --eyra-curve: cubic-bezier(0.18, 0.82, 0.18, 1);
+}
+@media (max-width: 680px) {
+  :root {
+    --eyra-frost: blur(14px) saturate(1.18);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --eyra-frost: none;
+    --eyra-panel: linear-gradient(#29293e, #202033);
+    --eyra-pop: linear-gradient(#302e42, #1f1e32);
+  }
+}
+@supports not
+((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --eyra-panel: linear-gradient(#29293e, #202033);
+    --eyra-pop: linear-gradient(#302e42, #1f1e32);
+  }
+}
+
+/* Retain native wheel, touch and keyboard scrolling without a fixed gutter. */
+html,
+body,
+body * {
+  scrollbar-width: none !important;
+  scrollbar-gutter: auto !important;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+body *::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}

@@ -1,0 +1,75 @@
+.with-welcome {
+  display: grid;
+  grid-template-columns: minmax(0,1.18fr) minmax(440px,1fr);
+  background: #15141e;
+  height: 100dvh;
+  color: #f7f3ff;
+}
+.with-cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(32px, 4.5vw, 80px);
+  overflow: hidden;
+  isolation: isolate;
+  background: #322b46;
+}
+.with-cover::before, .with-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.with-cover::before {
+  background: url('/static/media/plana-wide.c7270d03d24e.webp') center 42% / cover;
+  opacity: .68;
+  mix-blend-mode: luminosity;
+}
+.with-cover::after {
+  background: linear-gradient(160deg, #211829ac, transparent 45%),linear-gradient(0deg,#17121ffc 0%, #241932b3 30%, transparent 65%),linear-gradient(50deg,#893b6654, #6e6aac2e);
+}
+.with-brand,.with-sign {
+  display:flex;align-items:center;gap:.24em;
+  font: 430 30px/1.2 Aieyra,Georgia,serif;letter-spacing:-.045em;
+}
+.with-brand i,.with-sign i {color:#ffc3d7;font:italic 1em Georgia,serif}
+.with-brand img {width:38px;margin-right:6px}
+.with-caption h1 {font-size:clamp(34px,4vw,76px);line-height:1.3;letter-spacing:.015em;font-weight:560;margin-bottom:20px}
+.with-caption p {font-size:clamp(14px,1.2vw,19px);color:#e6def2}
+.with-signin {
+  display:flex;overflow:auto;align-items:safe center;justify-content:center;
+  background:radial-gradient(ellipse at 92% 0,#2b253b 0%,transparent 77%),#15141e;
+  padding:36px clamp(30px,4vw,84px);
+}
+.with-welcome .sheet.with-card {
+  position:static;display:block;max-height:none;max-width:360px;min-width:0;overflow:visible;
+  margin:auto;width:100%;border:0;box-shadow:none;backdrop-filter:none;
+  background:none;outline:0;transform:none;padding:0;
+}
+.with-welcome .with-sign{display:none}
+.with-card h2 {font-size:28px;font-weight:600;letter-spacing:.02em}
+.with-card .with-sub {margin:9px 0 30px;color:#b7aec9;font-size:14px}
+.with-card .inline-auth .field{gap:8px;color:#d8d2e7}
+.with-card .inline-auth fieldset {gap:18px}
+.with-card .inline-auth input:not([type='checkbox']) {background:#ffffff06;border:1px solid #e8def728;min-height:48px;transition:border-color .2s,box-shadow .2s}
+.with-card .inline-auth input:not([type='checkbox']):focus {outline:0;border-color:#d1b6f4;box-shadow:0 0 0 3px #ceabff18}
+.with-card .inline-auth .password-toggle {bottom:5px}
+.with-card .panel-primary {min-height:48px;margin-top:8px;font-size:16px;background:linear-gradient(112deg,#e0d2ff,#f8cedf);transition:filter .18s}
+.with-card .panel-primary:hover {filter:brightness(1.06)}
+.with-card .panel-feedback:empty{display:none}
+.with-card .panel-footer{margin-top:18px;color:var(--muted)}
+.with-card .panel-link:hover{text-decoration:underline}
+.with-card .with-place {font-size:12px;display:flex;align-items:center;gap:8px;color:#aaa4b9;margin:32px 0 0;padding-top:19px;border-top:1px solid #f5f1ff15}
+.with-place span{width:6px;height:6px;background:#e8bad2;border-radius:50%}
+.studio .user-options{max-height:calc(100dvh - 90px);overflow:auto}
+@media (max-width:800px){
+  .with-welcome{display:block}
+  .with-cover{display:none}
+  .with-signin{height:100%;padding:30px clamp(20px,8vw,56px);background:linear-gradient(170deg,#271e36aa,#16141efc 42%),url('/static/media/plana-tall.0cd5dd4b0457.webp') center 30% / cover}
+  .with-welcome .with-sign{display:flex;margin-bottom:44px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .with-card,.with-caption{animation:with-in .45s ease-out both}
+  @keyframes with-in{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+}

@@ -1,0 +1,21 @@
+.studio .with-release.with-update{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;padding:13px 15px;border:1px solid #bca5f51c}
+.with-update-top,.with-update-state,.with-update-state label,.studio .with-update [role=status]{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.studio .with-update-top strong{font-size:15px}
+.studio .with-update-top span{font-size:11px;letter-spacing:.4px;padding:2px 8px}
+.studio .with-update-top button{font-size:12px;gap:6px;padding:6px 9px;margin-left:auto;border:1px solid #dcd1ff24;background:#ffffff12;transition:background-color .16s ease,border-color .16s ease,transform .12s ease}
+.studio .with-update-top button.with-update-restart{color:#0d0e14;background:#ede9ff;border-color:#fff3;font-weight:600}
+.studio .with-update-top button.with-update-restart + button{margin-left:0}
+.studio .with-update-top button.with-update-restart:hover:enabled{background:#fff}
+.studio .with-update-top button:hover:enabled{background:#c9bcff30}
+.studio .with-update-top button:active:enabled{transform:scale(.97)}
+.studio .with-update svg{width:14px;height:14px;flex:none}
+.studio .with-update-state{font-size:12px;line-height:1.5;justify-content:space-between}
+.studio .with-update [role=status]{opacity:.85;flex:1 1 158px;flex-wrap:nowrap;color:inherit}
+.studio .with-update-state label{cursor:pointer;gap:6px;white-space:nowrap}
+.studio .with-update-state input[role=switch]{appearance:none;box-sizing:border-box;cursor:pointer;display:inline-block;width:27px;height:16px;border-radius:12px;background:#8882a9;margin:0;border:0;padding:2px}
+.studio .with-update-state input[role=switch]::after{content:'';display:block;width:12px;height:12px;background:#fff;border-radius:50%;transition:transform .15s}
+.studio .with-update-state input[role=switch]:checked{background:#8061df}
+.studio .with-update-state input[role=switch]:checked::after{transform:translateX(11px)}
+.studio .with-update progress{width:100%;height:4px;accent-color:#926fff}
+@media(prefers-reduced-motion:no-preference){.with-update .with-spinning{animation:with-checking-rotation 1.3s linear infinite}}
+@keyframes with-checking-rotation{to{transform:rotate(1turn)}}

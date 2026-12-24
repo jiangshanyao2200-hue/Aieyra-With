@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10101a">
+  <meta name="description" content="艾拉 API 资源中心，登录 Aieyra Token，管理个人密钥与用量。">
+  <title>Aieyra TOKEN</title>
+  <link rel="icon" href="/static/media/aieyra-seal.018e8f7ec8c3.webp" type="image/webp">
+  <link rel="preload" href="/static/font/aieyra-display.53659d310b17.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/font/aieyra-lora-title.dcd2e7bd0d6e.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+@font-face {
+  font-family: '艾拉明朝';
+  src: url('/static/font/aieyra-display.53659d310b17.woff2') format('woff2');
+  font-weight: 550; font-display: swap;
+}
+    @font-face {font-family:'Aieyra Title';src:url('/static/font/aieyra-lora-title.dcd2e7bd0d6e.woff2') format('woff2');font-weight:430;font-display:swap;}
+  </style>
+  <meta name="referrer" content="no-referrer">
+</head>
+<body>
+  <div class="night-layout dark">
+    <header class="portal-header">
+      <nav class="portal-topbar" aria-label="主导航">
+        <a class="portal-brand" href="/" aria-label="艾拉 · 返回首页">
+          <img src="/static/media/aieyra-seal.018e8f7ec8c3.webp" alt="" width="32" height="32">
+          <span class="brand-copy"><b>艾拉</b><small>API RESOURCE CENTER</small></span>
+        </a>
+        <div class="portal-user-nav">
+          <button type="button" class="motion-toggle" aria-label="暂停动态效果" title="暂停动态效果" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 3H5a2 2 0 0 0-2 2v2.4M16.6 3H19a2 2 0 0 1 2 2v2.4M7.4 21H5a2 2 0 0 1-2-2v-2.4M16.6 21H19a2 2 0 0 0 2-2v-2.4"/><g class="playing-mark"><path d="M5.5 12h2l2-5.5 4 11 2.5-8 1.5 2.5h1"/></g><path class="still" d="M9 7.5 16 12l-7 4.5Z"/></svg>
+          </button>
+          <a class="portal-prices" href="/dashboard" data-dashboard hidden>仪表盘</a>
+          <a class="portal-prices" href="/dashboard?tab=ranking" data-ranking hidden>模型排行榜</a>
+          <a class="portal-prices studio-open" href="/workbench" target="_blank" rel="noopener noreferrer" data-studio>工作台</a>
+          <a class="portal-login" href="/sign-in" data-login>登录</a>
+          <button class="portal-burger" type="button" aria-label="打开菜单" aria-controls="portal-user-menu" aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+          <div class="portal-user-menu" id="portal-user-menu" aria-label="账户导航" hidden>
+            <a href="/dashboard?tab=ranking" data-menu-ranking>模型排行榜</a>
+            <a href="/console/dashboard/overview" data-console-link>进入系统控制台</a>
+            <a href="/admin/dashboard/overview" data-admin-link hidden>进入超管平台</a>
+            <button type="button" data-menu-logout>退出登录</button>
+            <p class="menu-feedback" role="status" hidden></p>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <div class="resource-home" data-aieyra-home-owner="html" data-motion="paused" data-boot="1">
+      <div class="plana-stage" aria-hidden="true">
+        <div class="plana-frame" data-wide="/static/media/plana-wide.45bddc06da26.mp4" data-tall="/static/media/plana-tall.4f933a727257.mp4" data-wide-av1="/static/media/plana-wide-av1.b989fd921c22.mp4" data-tall-av1="/static/media/plana-tall-av1.38d04794ff14.mp4">
+          <picture>
+            <source media="(max-aspect-ratio: 4/5)" type="image/avif" srcset="/static/media/plana-tall.a8fd5c4c35f5.avif">
+            <source media="(max-aspect-ratio: 4/5)" srcset="/static/media/plana-tall.0cd5dd4b0457.webp">
+            <source type="image/avif" srcset="/static/media/plana-wide.554f096212c0.avif">
+            <img src="/static/media/plana-wide.c7270d03d24e.webp" alt="" width="1664" height="936" fetchpriority="high">
+          </picture>
+        </div>
+        <div class="plana-light"></div>
+        <div class="plana-depth">
+          <canvas class="plana-text before" width="1" height="1"></canvas>
+          <canvas class="plana-text after" width="1" height="1"></canvas>
+        </div>
+        <div class="plana-registration"><i></i><i></i></div>
+      </div>
+      <div class="shell">
+        <main>
+          <section class="hero" aria-labelledby="aieyra-home-title">
+            <div class="portal-mast">
+              <a class="portal-back" href="/" aria-label="返回首页" hidden><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M27 16H5m10-10L5 16l10 10"/></svg></a>
+              <h1 id="aieyra-home-title" tabindex="-1" lang="en"><b>Aieyra</b> <span>TOKEN<svg aria-hidden="true" viewBox="0 0 336 72" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round">
+                  <path d="M0 4h52M26 5v65M143 2v68m48-68-47 40m18-16 30 44M260 4h-46v64h46M214 36h38M282 70V4l50 64V2"/>
+                  <rect x="71" y="4" width="48" height="64" rx="21"/>
+                </svg></span></h1>
+            </div>
+            <div class="portal-home-content">
+            <p class="caption" aria-live="off">
+              <span id="portal-uptime" hidden title="时长从服务起点算起，状态根据近期观测更新"><span id="portal-runtime-label">我们已经运行</span> <strong></strong> 天 <strong></strong> 小时<span id="portal-comma" hidden>，</span></span>
+              <span id="portal-tokens" hidden>共计处理了 <strong></strong><span class="token-unit">M Tokens</span></span>
+            </p>
+            <section class="night-story" aria-label="态势感知" aria-roledescription="轮播">
+              <button type="button" class="signal-arrow" aria-label="上一条态势" title="上一条态势" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+              <div class="signal-body"><span class="signal-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              <p id="portal-signal" class="signal-copy" aria-live="off">正在获取服务状态</p></div>
+              <button type="button" class="signal-arrow" aria-label="下一条态势" title="下一条态势" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+            </section>
+            <nav class="actions" aria-label="快捷入口">
+              <a class="action-link enter" href="/dashboard" data-workspace><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h8v8H3zm12 0h6v4h-6zm0 8h6v8h-6zM3 16h8v4H3z"/></svg><span>仪表盘</span></a>
+              <a class="action-link buy-link" href="https://pay.ldxp.cn/shop/aieyra" target="_blank" rel="noopener noreferrer" aria-label="购买" data-buy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15l1 12.3A1.5 1.5 0 0 1 19 21H5a1.5 1.5 0 0 1-1.5-1.7zM8.5 9V6a3.5 3.5 0 0 1 7 0v3"/><path class="facet" d="m10 14 2-2 2 2-2 2Z"/></svg><span class="buy-label" aria-live="polite">购买</span><i class="buy-bar" aria-hidden="true"></i></a>
+              <a class="action-link" href="/workbench" target="_blank" rel="noopener noreferrer" data-studio><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7M3 9h9"/><path class="facet" d="m18 1 1.4 3.6L23 6l-3.6 1.4L18 11l-1.4-3.6L13 6l3.6-1.4Z"/></svg><span>工作台</span></a>
+              <button class="action-link" type="button" id="portal-community" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-1-2zM21 8v9h-1v4l-5-4h-4"/><path class="facet" d="M7 8.5h1m4 0h1"/></svg><span>社群</span></button>
+              <a class="action-link" href="https://os.aieyra.cn/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><path d="M10.4 21.9a10 10 0 0 0 9.941-15.416"/><path d="M13.5 2.1a10 10 0 0 0-9.841 15.416"/></svg><span>艾拉OS</span></a>
+            </nav>
+            </div>
+            <div id="portal-panel" hidden></div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <dialog class="studio-gate" aria-labelledby="gate-heading">
+      <form method="dialog">
+        <h2 id="gate-heading">请先登录</h2>
+        <p>登录后，即可用你的账户额度对话和生图。</p>
+        <div><button autofocus>取消</button><a href="/sign-in?redirect=/workbench" target="_blank" rel="noopener noreferrer">去登录</a></div>
+      </form>
+    </dialog>
+    <dialog class="portal-dialog resource-home-dialog dark" aria-labelledby="portal-community-title">
+      <div class="community-heading">
+        <h2 id="portal-community-title" data-slot="dialog-title">Aieyra 社群</h2>
+        <p data-slot="dialog-description">与大家一起聊聊 API 和 AI 应用。</p>
+      </div>
+      <form class="portal-dialog-close" method="dialog">
+        <button class="portal-icon" aria-label="关闭" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </form>
+      <div class="community-code">
+        <img data-src="/aieyra-qq-group-20260827.png" alt="Aieyra QQ 群二维码" width="492" height="492">
+      </div>
+      <div class="community-footer">
+        <p>QQ 群 <strong>879490383</strong></p>
+        <a href="https://qm.qq.com/q/vBtTlvQ2Ag" target="_blank" rel="noopener noreferrer">加入社群 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7m-8 0h8v8"/></svg></a>
+      </div>
+    </dialog>
+  </div>
+</body>
+</html>
