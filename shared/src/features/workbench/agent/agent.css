@@ -769,6 +769,86 @@
   border: 1px dashed #ffffff1a;
   background: #ffffff05;
 }
+.studio .ey-steps .ey-live-wait {
+  border-style: solid;
+  border-color: #ffffff14;
+}
+.studio .ey-hb-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 6px;
+  border-radius: 5px;
+  font-size: 10.5px;
+  color: #84dfb9;
+  background: #48dcb214;
+  border: 1px solid #48dcb228;
+  white-space: nowrap;
+}
+.studio .ey-hb-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #84dfb9;
+  animation: ey-hb-pulse 1.8s ease-in-out infinite;
+}
+.studio .ey-live-thinking {
+  background: #ffffff04;
+  border: 1px solid #ffffff12;
+  border-radius: 8px;
+  overflow: hidden;
+  min-width: 0;
+  animation: ey-open 0.16s ease-out;
+}
+.studio .ey-live-thinking > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  padding: 3px 9px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 11.5px;
+  color: #c2c2cc;
+}
+.studio .ey-live-thinking > summary::-webkit-details-marker {
+  display: none;
+}
+.studio .ey-live-thinking > summary svg:first-child {
+  width: 12.5px;
+  height: 12.5px;
+  flex: none;
+  color: #9e9ea8;
+}
+.studio .ey-live-thinking > summary .ey-step-caret {
+  margin-left: auto;
+}
+.studio .ey-live-thinking[open] > summary .ey-step-caret {
+  transform: rotate(90deg);
+  color: #d6d6de;
+}
+.studio .ey-live-thinking pre {
+  margin: 0;
+  padding: 5px 9px 7px;
+  border-top: 1px solid #ffffff0e;
+  max-height: 92px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  font: 11px/1.5 var(--eyra-ui);
+  color: #a9a9b5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  scrollbar-width: thin;
+}
+@keyframes ey-hb-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
 .studio .ey-steps .ey-step-row {
   animation: ey-open 0.16s ease-out;
 }

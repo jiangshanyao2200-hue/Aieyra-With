@@ -104,6 +104,7 @@ export type Log = {
   rounds?: RoundStat[]
   elapsed?: number
   liveStream?: LiveStream
+  liveThinking?: string
   state: 'running' | 'paused' | 'done'
 }
 
@@ -712,7 +713,7 @@ export class RunLedger {
   }
 
   private persisted(): Log {
-    const { liveStream: _drop, liveNote: _dropNote, ...stored } = this.log
+    const { liveStream: _drop, liveNote: _dropNote, liveThinking: _dropThinking, ...stored } = this.log
     return stored
   }
 
@@ -855,6 +856,22 @@ export class RunLedger {
     const next = buildLiveStream(raw)
     if (!next) return
     this.log.liveStream = next
+    this.log.liveThinking = undefined
+    pulseLive(true)
+  }
+
+  updateLiveThinking(raw: string) {
+    const trimmed = raw.trim()
+    if (!trimmed || containsCredential(trimmed)) return
+    const preview = tailPreview(trimmed, 12, 900)
+    if (!preview || this.log.liveThinking === preview) return
+    this.log.liveThinking = preview
+    pulseLive(true)
+  }
+
+  clearLiveThinking() {
+    if (!this.log.liveThinking) return
+    this.log.liveThinking = undefined
     pulseLive(true)
   }
 
@@ -867,15 +884,17 @@ export class RunLedger {
   }
 
   clearLiveDraft() {
-    if (this.log.liveStream || this.log.liveNote) {
+    if (this.log.liveStream || this.log.liveNote || this.log.liveThinking) {
       this.log.liveStream = undefined
       this.log.liveNote = undefined
+      this.log.liveThinking = undefined
       pulseLive()
     }
   }
 
   startEvent(action: string, call: Call, guide: boolean, parallel = 0) {
     this.log.liveNote = undefined
+    this.log.liveThinking = undefined
     const batchImgDetail =
       action === 'view_image' && Array.isArray(call.paths) && call.paths.length > 1
         ? `${cleanText(call.paths[0], 45)} 等 ${call.paths.length} 张`
@@ -957,6 +976,7 @@ export class RunLedger {
     this.log.elapsed = Date.now() - this.started
     this.log.liveStream = undefined
     this.log.liveNote = undefined
+    this.log.liveThinking = undefined
     if (!introduced && this.task.lead) this.task.setLead('')
     const plainChat = done && !localNotice && !this.hasActivity()
     if (plainChat) {
@@ -982,6 +1002,7 @@ export class RunLedger {
     this.runningEvent = undefined
     this.log.liveStream = undefined
     this.log.liveNote = undefined
+    this.log.liveThinking = undefined
     if (this.log.state === 'running') {
       this.log.state = 'paused'
       this.log.elapsed = Date.now() - this.started

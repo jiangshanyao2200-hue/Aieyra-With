@@ -22,6 +22,7 @@ export type RemoteRequest = {
     instructions: string
     parallelToolCalls?: boolean
     include?: string[]
+    reasoningSummary?: 'auto' | 'concise' | 'detailed'
   }
   chatAgent?: {
     messages: unknown[]
@@ -281,12 +282,13 @@ export function providerChat(base:string,r:RemoteRequest,responses=false) {
   const family=useResponses?'responses':native
   if(r.agent){
     if(!useResponses||r.kind!=='chat')throw new Error('没有连接 Responses 接口。')
-    const {input,tools,instructions,parallelToolCalls,include}=r.agent
+    const {input,tools,instructions,parallelToolCalls,include,reasoningSummary}=r.agent
+    const reasoning=r.effort?{effort:r.effort,...(reasoningSummary&&r.effort!=='none'?{summary:reasoningSummary}:{})}:undefined
     return {path:'/responses',body:{model:r.model.name,input,tools,instructions,
       stream:true,store:false,parallel_tool_calls:parallelToolCalls??true,tool_choice:'auto',
       include:include??['reasoning.encrypted_content'],
       ...(r.cacheKey&&{prompt_cache_key:r.cacheKey}),
-      ...(r.effort&&{reasoning:{effort:r.effort}})}}
+      ...(reasoning&&{reasoning})}}
   }
   if(r.chatAgent){
     if(r.kind!=='chat')throw new Error('仅对话模型支持原生工具调用。')

@@ -100,6 +100,14 @@ export function responseSession(user: number, model: RemoteRequest['model']) {
       cacheKey?: string,
       idempotencyKey?: string
     ) => {
+      const reasoning = effort
+        ? {
+            effort,
+            ...(agent.reasoningSummary && effort !== 'none'
+              ? { summary: agent.reasoningSummary }
+              : {}),
+          }
+        : undefined
       const body: Record<string, unknown> = {
         group: model.group,
         model: model.name,
@@ -112,7 +120,7 @@ export function responseSession(user: number, model: RemoteRequest['model']) {
         stream: true,
         store: false,
         ...(cacheKey ? { prompt_cache_key: cacheKey } : {}),
-        ...(effort ? { reasoning: { effort } } : {}),
+        ...(reasoning ? { reasoning } : {}),
       }
       return fetch('/pg/workbench/responses', {
         method: 'POST',

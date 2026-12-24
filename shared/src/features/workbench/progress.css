@@ -90,6 +90,32 @@
   font-size: 12px;
   color: #babed7;
 }
+.work-round {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 6px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: #cfcfd8;
+  background: #ffffff10;
+  border: 1px solid #ffffff16;
+  line-height: 1.55;
+}
+.work-stage {
+  font-size: 11px;
+  color: #9e9ea9;
+  font-variant-numeric: tabular-nums;
+}
+.work-hb {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #84dfb9;
+  box-shadow: 0 0 0 3px #48dcb224;
+  flex: none;
+}
 .work-metrics {
   display: inline-flex;
   align-items: center;
@@ -281,6 +307,9 @@
   .work-spinner {
     animation: work-orbit 1.25s linear infinite;
   }
+  .work-hb {
+    animation: work-pulse 1.8s ease-in-out infinite;
+  }
   .work-track,
   .return-work,
   .work-output,
@@ -305,6 +334,17 @@
 @keyframes work-orbit {
   to {
     transform: rotate(360deg);
+  }
+}
+@keyframes work-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
   }
 }
 @keyframes work-gleam {

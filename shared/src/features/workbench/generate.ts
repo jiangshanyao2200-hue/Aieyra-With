@@ -537,6 +537,8 @@ export async function streamText(
         (frame.type === 'response.output_item.added' && frame.item?.type === 'function_call')
       ) {
         phase = '工具处理中'
+      } else if (frame.type === 'response.queued') {
+        phase = '上游排队中'
       } else if (
         frame.type === 'response.created' ||
         frame.type === 'message_start' ||
@@ -559,7 +561,7 @@ export async function streamText(
       const part = await reader.read()
       signal?.throwIfAborted()
       if (part.value) {
-        task?.touch()
+        task?.heartbeat()
       }
       total += part.value?.length ?? 0
       if (

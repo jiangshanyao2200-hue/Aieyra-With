@@ -1,18 +1,38 @@
-import { Check, FileCode2, GitBranch, History, LoaderCircle, SquareTerminal } from 'lucide-react'
+import { Check, ChevronRight, FileCode2, GitBranch, History, LoaderCircle, Sparkles, SquareTerminal } from 'lucide-react'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import type { Progress } from '../progress'
-import { getLiveRevision, live, subscribeLive, tailPreview } from './agent-ledger'
+import { clock, type Progress } from '../progress'
+import { getLiveRevision, live, subscribeLive, tailPreview, type Log } from './agent-ledger'
 import { PlanCard, StepRow } from './agent-steps'
 
 const nextView = { compact: 'expanded', expanded: 'collapsed', collapsed: 'compact' } as const
 const viewLabels = { compact: '展开', expanded: '收起', collapsed: '预览' }
 const quietKinds = new Set(['plan', 'memory'])
 
+function activePlanStep(log: Log): string {
+  if (log.planPhases?.length) {
+    const phase =
+      log.planPhases.find((p) => p.status === 'in_progress') ??
+      log.planPhases.find((p) => p.status !== 'completed')
+    const step =
+      phase?.steps.find((s) => s.status === 'in_progress') ??
+      phase?.steps.find((s) => s.status !== 'completed')
+    return step?.step || phase?.title || ''
+  }
+  if (log.plan.length) {
+    const idx = log.planStatuses?.findIndex((s) => s === 'in_progress') ?? -1
+    if (idx >= 0) return log.plan[idx] || ''
+    const clamped = Math.min(log.plan.length, Math.max(0, log.done))
+    return clamped < log.plan.length ? log.plan[clamped] || '' : ''
+  }
+  return ''
+}
+
 export function Activity({ task }: { task: Progress }) {
   useSyncExternalStore(task.subscribe, task.getRevision, task.getRevision)
   useSyncExternalStore(subscribeLive, getLiveRevision, getLiveRevision)
   const [codeView, setCodeView] = useState<'compact' | 'expanded' | 'collapsed'>('compact')
   const [showEarlier, setShowEarlier] = useState(false)
+  const [, setTick] = useState(0)
   const preRef = useRef<HTMLPreElement | null>(null)
   const log = live.get(task)
   const stream = log?.liveStream
@@ -24,6 +44,13 @@ export function Activity({ task }: { task: Progress }) {
     const el = preRef.current
     if (el) el.scrollTop = el.scrollHeight
   }, [stream?.chars, codeView])
+  useEffect(() => {
+    if (!task.sending) return
+    const timer = setInterval(() => {
+      if (typeof document === 'undefined' || !document.hidden) setTick(Date.now())
+    }, 1000)
+    return () => clearInterval(timer)
+  }, [task, task.sending])
   if (!log) return null
   const steps = log.events.filter((event) => {
     if (quietKinds.has(event.kind)) return false
@@ -35,7 +62,11 @@ export function Activity({ task }: { task: Progress }) {
   const start = showEarlier ? 0 : hiddenCount
   const crew = log.crew?.some((worker) => worker.state === '调研中') ? log.crew : undefined
   const note = log.liveNote || log.say
-  if (!steps.length && !log.plan.length && !log.planPhases?.length && !crew && !note && !stream) return null
+  const thinking = log.liveThinking
+  const showWaitRow = task.sending && !stream && !steps.some((event) => event.ok === undefined)
+  if (!steps.length && !log.plan.length && !log.planPhases?.length && !crew && !note && !stream && !thinking && !showWaitRow) {
+    return null
+  }
   const isCodeStream = stream && (!stream.mode || stream.mode === 'code') && !!stream.text
   let previewCode = ''
   if (isCodeStream && codeView !== 'collapsed') {
@@ -45,6 +76,21 @@ export function Activity({ task }: { task: Progress }) {
     isCodeStream && codeView !== 'collapsed' && stream.beforePreview
       ? stream.beforePreview.split(/\r?\n/).slice(0, 4)
       : []
+
+  const now = Date.now()
+  const stageMs = task.stageElapsed(now)
+  const idle = now - task.last
+  const alive = task.heartbeatAlive(now)
+  const planTarget = activePlanStep(log)
+  let waitPhase = steps.length > 0 ? '分析上步结果并规划下一步' : '正在分析任务'
+  if (task.phase === '上游排队中') waitPhase = '上游排队中'
+  else if (task.phase === '正在思考') waitPhase = '模型深度思考中'
+  else if (task.phase === '正在搜索') waitPhase = '联网检索中'
+  else if (idle >= 10500 && alive) waitPhase = '等待模型输出'
+  const waitVerb = task.round > 0 ? `第 ${task.round} 轮 · ${waitPhase}` : waitPhase
+  let waitTarget = planTarget
+  if (!waitTarget && idle >= 10500 && alive) waitTarget = '连接保活，等待模型吐出增量'
+  else if (!waitTarget && idle >= 45000 && !alive) waitTarget = '未收到上游心跳'
 
   return (
     <div className="ey-steps" aria-label="最近执行步骤">
@@ -61,6 +107,7 @@ export function Activity({ task }: { task: Progress }) {
           statuses={log.planStatuses}
           phases={log.planPhases}
           goal={log.planGoal}
+          defaultOpen
         />
       )}
       {hiddenCount > 0 && (
@@ -83,6 +130,16 @@ export function Activity({ task }: { task: Progress }) {
           expandable={event.ok !== undefined || Boolean(event.command)}
         />
       ))}
+      {thinking && !isCodeStream && (
+        <details className="ey-live-thinking" open>
+          <summary>
+            <Sparkles />
+            <span>思考摘要</span>
+            <ChevronRight className="ey-step-caret" aria-hidden="true" />
+          </summary>
+          <pre>{tailPreview(thinking, 6, 480)}</pre>
+        </details>
+      )}
       {isCodeStream && (
         <div
           className="ey-live-code"
@@ -123,6 +180,29 @@ export function Activity({ task }: { task: Progress }) {
                 <code className="ey-target">$ {stream.text}</code>
               </>
             )}
+          </span>
+        </div>
+      )}
+      {showWaitRow && (
+        <div className="ey-step-row ey-live-prep ey-live-wait" data-running="true">
+          <LoaderCircle className="ey-spin" />
+          <span className="ey-step-label">
+            <em className="ey-verb">{waitVerb}</em>
+            {waitTarget && (
+              <>
+                {' '}
+                <code className="ey-target">{waitTarget}</code>
+              </>
+            )}
+          </span>
+          <span className="ey-step-meta">
+            {alive && (
+              <span className="ey-hb-tag" title="连接保活心跳正常">
+                <i className="ey-hb-dot" aria-hidden="true" />
+                保活
+              </span>
+            )}
+            <small className="ey-ms">{clock(stageMs)}</small>
           </span>
         </div>
       )}

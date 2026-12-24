@@ -52,6 +52,7 @@ type ResponseData = {
 type Frame = {
   type: string
   delta?: string
+  text?: string
   item?: Item
   item_id?: string
   output_index?: number
@@ -117,6 +118,7 @@ type StreamState = {
   callIndexById: Map<string, number>
   activeCallIndex: number
   text: string
+  thinking: string
   comment: boolean
   hasCall: boolean
   streamedAnswer: boolean
@@ -178,7 +180,8 @@ function consumeSseBlock(
   st: StreamState,
   task: Progress,
   emitCommentary: (s: string) => void,
-  hooks: NativeStreamHooks
+  hooks: NativeStreamHooks,
+  onPulse?: () => void
 ): ResponseData | undefined {
   const lines = block.split(/\r?\n/)
   const data = lines
@@ -193,19 +196,29 @@ function consumeSseBlock(
     invalid(errMsg && !containsCredential(errMsg) ? `Responses 响应异常：${errMsg.slice(0, 120)}` : 'Responses 响应未完成，请重试。')
   }
   if (type === 'response.completed') {
+    onPulse?.()
     if (!f.response || (f.response.status && f.response.status !== 'completed')) {
       invalid(`Responses 状态异常（${String(f.response?.status || 'empty')}），本轮未完成。`)
     }
     return { ...f.response, status: 'completed', output: f.response.output ?? [...st.items.values()] }
   }
+  if (type === 'response.queued') {
+    onPulse?.()
+    hooks.onActivity?.()
+    task.activity('上游排队中')
+    return undefined
+  }
   if (type === 'response.created' || type === 'response.in_progress') {
+    onPulse?.()
     hooks.onActivity?.()
     task.activity('已收到响应')
     return undefined
   }
   if (type === 'response.output_item.added' && f.item) {
+    onPulse?.()
     handleOutputItemAdded(f, st, task, emitCommentary, hooks)
   } else if (type === 'response.output_item.done' && f.item) {
+    onPulse?.()
     const idx = f.output_index ?? st.items.size
     if (f.item.status && f.item.status !== 'completed') {
       invalid(`Responses 输出项未完成（${f.item.type}:${f.item.status}）。`)
@@ -215,13 +228,35 @@ function consumeSseBlock(
     if (f.item.type === 'web_search_call' && f.item.status === 'completed' && q && !containsCredential(q)) {
       task.query(q)
     }
+  } else if (type === 'response.reasoning_summary_part.added') {
+    onPulse?.()
+    if (st.thinking && !st.thinking.endsWith('\n')) st.thinking = `${st.thinking}\n`.slice(-1400)
+    hooks.onActivity?.()
+    task.activity('正在思考')
+  } else if (type === 'response.reasoning_summary_text.delta' && typeof f.delta === 'string') {
+    onPulse?.()
+    st.thinking = `${st.thinking}${f.delta}`.slice(-1400)
+    hooks.onActivity?.()
+    if (st.thinking.trim()) hooks.onThinking?.(st.thinking)
+    task.activity('正在思考')
+  } else if (type === 'response.reasoning_summary_text.done') {
+    onPulse?.()
+    if (!st.thinking && typeof f.text === 'string' && f.text.trim()) {
+      st.thinking = f.text.slice(-1400)
+      hooks.onThinking?.(st.thinking)
+    }
+    hooks.onActivity?.()
+    task.activity('正在思考')
   } else if (type?.startsWith('response.reasoning')) {
+    onPulse?.()
     hooks.onActivity?.()
     task.activity('正在思考')
   } else if (type?.startsWith('response.web_search_call')) {
+    onPulse?.()
     hooks.onActivity?.()
     task.activity('正在搜索')
   } else if (type === 'response.output_text.delta' && typeof f.delta === 'string') {
+    onPulse?.()
     st.text += f.delta
     if (st.comment || st.hasCall) {
       if (st.text.trim().length >= 2) emitCommentary(st.text)
@@ -231,6 +266,7 @@ function consumeSseBlock(
     }
     task.activity('正在回答', st.text.length)
   } else if (type === 'response.function_call_arguments.delta') {
+    onPulse?.()
     handleArgsDelta(f, st, task, emitCommentary, hooks)
   }
   return undefined
@@ -253,6 +289,7 @@ async function receive(
     callIndexById: new Map(),
     activeCallIndex: -1,
     text: '',
+    thinking: '',
     comment: false,
     hasCall: false,
     streamedAnswer: false,
@@ -277,13 +314,12 @@ async function receive(
       size += value?.length || 0
       if (size > 8 * 1024 * 1024) invalid()
       buffer += decoder.decode(value, { stream: !done })
-      task.touch()
-      onPulse?.()
+      if (value?.length) task.heartbeat()
       if (sse) {
         const blocks = buffer.split(/\r?\n\r?\n/)
         buffer = done ? '' : blocks.pop() || ''
         for (const block of blocks) {
-          const result = consumeSseBlock(block, st, task, emitCommentary, hooks)
+          const result = consumeSseBlock(block, st, task, emitCommentary, hooks, onPulse)
           if (result) return result
         }
       }
@@ -385,6 +421,7 @@ export function createResponsesSession(
       : ['reasoning.encrypted_content']
   const seen = new Set<string>()
   let history: unknown[] = []
+  let allowSummary = Boolean(options.effort && options.effort !== 'none' && !model.external)
 
   async function runInput(
     nextItems: unknown[],
@@ -417,16 +454,22 @@ export function createResponsesSession(
       throw new Error('任务上下文过大，已暂停。')
     }
     const guard = deadline(signal, 360000, 600000)
-    const idempotencyKey = crypto.randomUUID()
-    try {
-      const dispatched = await fetchNativeStream({
+    const dispatchOnce = (useSummary: boolean) =>
+      fetchNativeStream({
         send: (sig) =>
           dispatchSend(
-            { input, tools: wireTools, instructions, parallelToolCalls: true, include },
+            {
+              input,
+              tools: wireTools,
+              instructions,
+              parallelToolCalls: true,
+              include,
+              ...(useSummary ? { reasoningSummary: 'auto' as const } : {}),
+            },
             options.effort,
             sig,
             options.cacheKey,
-            idempotencyKey
+            crypto.randomUUID()
           ),
         model,
         hasImages,
@@ -437,6 +480,24 @@ export function createResponsesSession(
         htmlErrorMessage: '服务端暂未启用 Responses 工作台接口，返回了网页内容。',
         onRetry: hooks.onRetry,
       })
+    try {
+      let dispatched
+      try {
+        dispatched = await dispatchOnce(allowSummary)
+      } catch (err) {
+        const status = (err as { status?: number } | undefined)?.status
+        const msg = err instanceof Error ? err.message : ''
+        if (
+          allowSummary &&
+          status === 400 &&
+          /summary|verified|reasoning|unsupported|unknown_parameter|invalid_request/i.test(msg)
+        ) {
+          allowSummary = false
+          dispatched = await dispatchOnce(false)
+        } else {
+          throw err
+        }
+      }
       const { safeHooks, getTtfbMs, getGenMs } = createSafeStreamHooks(guard.signal, hooks, dispatched.startedAt)
       const data = await receive(dispatched.response, guard.signal, task, safeHooks, () => guard.pulse(360000))
       guard.signal.throwIfAborted()

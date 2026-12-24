@@ -48,7 +48,7 @@ export function agentPhase(task: NonNullable<AgentControls['task']>): Phase {
   if (task.phase === '正在回答') return 'answer'
   if (task.phase === '正在搜索') return 'search'
   if (task.operation === '构思' || task.phase === '正在思考') return 'think'
-  if (['正在连接', '准备请求', '等待正文', '等待响应'].includes(task.phase))
+  if (['正在连接', '准备请求', '上游排队中', '等待正文', '等待响应'].includes(task.phase))
     return 'wait'
   return 'work'
 }

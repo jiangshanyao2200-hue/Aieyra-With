@@ -10,6 +10,7 @@ export const generationBudget = 360000
 export type Operation = '对话' | '构思' | '生图' | '改图' | '压缩' | '润色'
 export type Phase =
   | '已发送请求'
+  | '上游排队中'
   | '已收到响应'
   | '正在准备回复'
   | '正在连接'
@@ -79,8 +80,10 @@ export class Progress {
   requestId?: string
   switched?: string
   sources: string[] = []
-  // Ephemeral only. Exclude provider queries from snapshots and history.
+  // Ephemeral only. Exclude provider queries, heartbeats and round counters from snapshots and history.
   searchQuery = ''
+  heartbeatAt = 0
+  round = 0
   connected = false
   lead = ''
   imagePrompt = ''
@@ -103,6 +106,7 @@ export class Progress {
     this.model = model
     this.requestId = undefined
     this.searchQuery = ''
+    this.heartbeatAt = 0
     this.connected = false
     this.operation = operation
     this.sending = true
@@ -117,6 +121,7 @@ export class Progress {
   }
   note(label: string, force = false) {
     this.last = Date.now()
+    this.heartbeatAt = 0
     if (this.phase === label && !force) return
     this.phase = label
     this.stepTime = this.last
@@ -131,11 +136,33 @@ export class Progress {
     this.publish()
   }
   activity(phase?: Phase, chars = 0) {
-    this.last = Date.now()
+    const now = Date.now()
+    const wasQuiet = now - this.last >= 8000
+    this.last = now
+    this.heartbeatAt = 0
     this.chars = chars || this.chars
     if (phase && (this.operation === '对话' || phase === '接收图片')) {
+      const prevPhase = this.phase
       this.note(phase === '正在回答' && this.outputLabel ? this.outputLabel : phase)
+      if (wasQuiet && this.phase === prevPhase) this.publish()
+    } else if (wasQuiet) {
+      this.publish()
     }
+  }
+  heartbeat() {
+    const now = Date.now()
+    const wasDead = !this.heartbeatAlive(now)
+    this.heartbeatAt = now
+    if (wasDead) this.publish()
+  }
+  heartbeatAlive(now: number) {
+    return this.heartbeatAt > 0 && now - this.heartbeatAt < 20000
+  }
+  setRound(round: number) {
+    const next = Math.max(0, Math.floor(round))
+    if (this.round === next) return
+    this.round = next
+    this.publish()
   }
   touch() {
     const now = Date.now()

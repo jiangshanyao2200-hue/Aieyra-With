@@ -385,8 +385,16 @@ function createNativeStreamHooks(ctx: SessionRunner): NativeStreamHooks {
         return
       }
       if (!canStreamFinish()) return
+      env.ledger.clearLiveThinking()
       state.streamedAnswer = true
       job.update(text)
+    },
+    onThinking: (text) => {
+      if (env.signal.aborted || !text) return
+      const now = Date.now()
+      if (now - lastPaint < 50) return
+      lastPaint = now
+      env.ledger.updateLiveThinking(text)
     },
     onCommentary: (text) => {
       if (env.signal.aborted || !text) return
@@ -535,10 +543,24 @@ async function runNativeLoop(ctx: SessionRunner): Promise<(JobResult & { localNo
   const maxTurns = ctx.dual || env.team || complex(env.activeGoal) ? 48 : 28
   const streamHooks = createNativeStreamHooks(ctx)
 
-  let roundStart = Date.now()
+  let round = 1
+  const runModelTurn = async (fn: () => Promise<NativeTurnResult>) => {
+    env.task.setRound(round)
+    const started = Date.now()
+    try {
+      const nextTurn = await fn()
+      env.task.sending = false
+      recordNativeTurnMeta(env, session, nextTurn, started)
+      return nextTurn
+    } catch (err) {
+      env.task.sending = false
+      throw err
+    }
+  }
+
   let turn: NativeTurnResult
   try {
-    turn = await session.start(ctx.nativeMessages, job.images, env.signal, env.task, streamHooks)
+    turn = await runModelTurn(() => session.start(ctx.nativeMessages!, job.images, env.signal, env.task, streamHooks))
   } catch (err) {
     if (!env.signal.aborted && canFallbackFromNativeError(err, job.model.external)) {
       env.ledger.log.protocol = 'chat-json'
@@ -553,7 +575,6 @@ async function runNativeLoop(ctx: SessionRunner): Promise<(JobResult & { localNo
     }
     throw err
   }
-  recordNativeTurnMeta(env, session, turn, roundStart)
 
   for (let n = 0; n < maxTurns; n++) {
     env.signal.throwIfAborted()
@@ -578,9 +599,8 @@ async function runNativeLoop(ctx: SessionRunner): Promise<(JobResult & { localNo
         job.update('')
       }
       if (verdict.status === 'pause') return pause(verdict.message)
-      roundStart = Date.now()
-      turn = await session.followUp(verdict.feedback, env.signal, env.task, streamHooks)
-      recordNativeTurnMeta(env, session, turn, roundStart)
+      round++
+      turn = await runModelTurn(() => session.followUp(verdict.feedback, env.signal, env.task, streamHooks))
       continue
     }
 
@@ -633,20 +653,21 @@ async function runNativeLoop(ctx: SessionRunner): Promise<(JobResult & { localNo
     }
 
     const compacted = await maybeCompactNativeSession(env, session, turn.usage?.input ?? 0)
-    roundStart = Date.now()
+    round++
     if (compacted) {
       const extraImages = outputs.flatMap((o) => o.images ?? [])
-      turn = await session.followUp(
-        formatCompactContinuation(outputs),
-        env.signal,
-        env.task,
-        streamHooks,
-        extraImages.length ? extraImages : undefined
+      turn = await runModelTurn(() =>
+        session.followUp(
+          formatCompactContinuation(outputs),
+          env.signal,
+          env.task,
+          streamHooks,
+          extraImages.length ? extraImages : undefined
+        )
       )
     } else {
-      turn = await session.respond(outputs, env.signal, env.task, streamHooks)
+      turn = await runModelTurn(() => session.respond(outputs, env.signal, env.task, streamHooks))
     }
-    recordNativeTurnMeta(env, session, turn, roundStart)
   }
 
   return pause('已到这轮的步骤上限。进度已记录，发送“继续”可以接着处理。')
@@ -804,6 +825,7 @@ async function runFallbackPhase(ctx: SessionRunner, guide: boolean) {
   }
   for (let n = 0; n < max; n++) {
     env.signal.throwIfAborted()
+    env.task.setRound(n + 1)
     const force = n === max - 1
     const call = await requestNextStep(ctx, guide, force)
     env.signal.throwIfAborted()

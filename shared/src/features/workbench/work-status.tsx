@@ -56,19 +56,37 @@ export function WorkStatus({
   const now = useClock(task)
   const age = now - task.since
   const idle = now - task.last
+  const stageMs = task.stageElapsed(now)
+  const alive = task.heartbeatAlive(now)
   const slow = task.sending && idle >= 45000
-  const offline = (!local || task.sending) && typeof navigator !== 'undefined' && !navigator.onLine
+  const offline = (!local || task.sending) && typeof navigator !== 'undefined' && navigator.onLine === false
   const picture = task.operation === '生图' || task.operation === '改图'
   const trace = task.snapshot()
   const pending = task.operation === '构思' || picture
   const timeLeft = clock(Math.max(0, Math.min(generationBudget - idle, 600000 - age)))
-  const message = offline ? '网络已断开，请检查连接' : `上游已静默 ${Math.floor(idle / 1000)} 秒`
-  const stalled = local && task.sending && idle >= 10500 &&
-    ['正在思考','已发送请求','已收到响应','正在准备回复','正在回答',task.outputLabel].includes(task.phase)
-  const stalledLabel = task.connected ? '等待模型继续响应' : '等待服务响应'
+  const idleSec = Math.floor(idle / 1000)
+  const message = offline
+    ? '网络已断开，请检查连接'
+    : alive
+      ? `连接保活中，模型已 ${idleSec} 秒未输出新内容（可能正在深度思考或上游整段缓冲）`
+      : `上游已静默 ${idleSec} 秒（未收到心跳）`
+  const stalled =
+    local &&
+    task.sending &&
+    idle >= 10500 &&
+    ['正在思考', '已发送请求', '上游排队中', '已收到响应', '正在准备回复', '正在回答', task.outputLabel].includes(
+      task.phase
+    )
+  let stalledLabel = task.connected ? '等待模型继续响应' : '等待服务响应'
+  if (alive) {
+    if (task.phase === '正在思考') stalledLabel = '连接保活，模型深度思考中'
+    else if (task.phase === '上游排队中') stalledLabel = '连接保活，上游排队中'
+    else stalledLabel = '连接保活，等待模型思考或生成'
+  }
   const phase = ['准备请求', '正在连接', '等待正文', '等待响应'].includes(task.phase) ? '等待回复' : task.phase
   const label = stalled ? stalledLabel : phase
-  const waiting = !partial && ['已发送请求','已收到响应','等待回复','正在准备回复'].includes(label)
+  const waiting = !partial && ['已发送请求', '上游排队中', '已收到响应', '等待回复', '正在准备回复'].includes(label)
+  const showStage = task.sending && stageMs >= 3000
   const photo = task.photo
   const metrics = task.metrics
   const ctxLabel = formatCompactTokens(metrics?.context)
@@ -103,9 +121,16 @@ export function WorkStatus({
       <div className="work-track" data-slow={slow || offline}>
         <WorkLog trace={trace} live prompt={task.imagePrompt}>
           {mark}
+          {task.round > 0 && <span className="work-round">第 {task.round} 轮</span>}
           <strong role="status">{label}</strong>
+          {task.sending && alive && idle >= 10500 && (
+            <i className="work-hb" aria-hidden="true" title="连接保活心跳正常" />
+          )}
           {task.outputLabel && task.chars > 0 && <small>已接收 {task.chars} 字符</small>}
           <time data-waiting={waiting} title="总用时">{clock(now - task.started)}</time>
+          {showStage && (
+            <span className="work-stage" title="当前阶段已用时">本步 {clock(stageMs)}</span>
+          )}
           {hasMetrics && (
             <span className="work-metrics">
               {ctxLabel && <span>上下文 {ctxLabel}</span>}

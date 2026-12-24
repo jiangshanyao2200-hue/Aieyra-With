@@ -166,29 +166,39 @@ function ingestChunk(
   task: Progress,
   emitCommentary: (raw: string) => void,
   hooks: NativeStreamHooks
-) {
+): boolean {
+  let progressed = false
   if (chunk.error) invalid(chunk.error.message || '工具调用响应错误。')
   if (chunk.usage) {
+    progressed = true
     st.usage = extractUsage(chunk.usage) ?? st.usage
     const su = chunk.usage.server_tool_use
     if ((su?.tool_search ?? 0) > 0 || (su?.web_search_requests ?? 0) > 0) st.verifiedSearch = true
   }
   const choice = chunk.choices?.[0]
-  if (!choice) return
-  if (choice.server_tool_event) recordServerToolEvent(choice.server_tool_event, st, task)
+  if (!choice) return progressed
+  if (choice.finish_reason) progressed = true
+  if (choice.server_tool_event) {
+    progressed = true
+    recordServerToolEvent(choice.server_tool_event, st, task)
+  }
   const delta = choice.delta
   if (delta) {
     const thought = delta.reasoning_content || delta.reasoning
     if (typeof thought === 'string' && thought) {
+      progressed = true
       st.reasoning += thought
       hooks.onActivity?.()
+      hooks.onThinking?.(st.reasoning.slice(-1400))
       task.activity('正在思考')
     }
     for (const ann of delta.annotations ?? []) {
+      progressed = true
       const clean = pageUrl(ann.url_citation?.url ?? ann.url)
       if (clean) st.urls.add(clean)
     }
     if (typeof delta.content === 'string' && delta.content) {
+      progressed = true
       st.text += delta.content
       if (st.hasCall) {
         if (st.text.trim().length >= 2) emitCommentary(st.text)
@@ -199,12 +209,14 @@ function ingestChunk(
       task.activity('正在回答', st.text.length)
     }
     if (Array.isArray(delta.tool_calls) && delta.tool_calls.length) {
+      progressed = true
       ingestToolCallDeltas(delta.tool_calls, st, task, emitCommentary, hooks)
     }
-    return
+    return progressed
   }
   const msg = choice.message
   if (msg) {
+    progressed = true
     if (typeof msg.reasoning_content === 'string') st.reasoning = msg.reasoning_content
     if (typeof msg.content === 'string') st.text = msg.content
     msg.tool_calls?.forEach((tc, idx) => {
@@ -215,6 +227,7 @@ function ingestChunk(
       })
     })
   }
+  return progressed
 }
 
 async function receiveChatStream(
@@ -259,8 +272,7 @@ async function receiveChatStream(
       if (size > 8 * 1024 * 1024) invalid()
       buffer += decoder.decode(value, { stream: !done })
       if (!sse && /^\s*(?:data:|event:|:)/.test(buffer)) sse = true
-      task.touch()
-      onPulse?.()
+      if (value?.length) task.heartbeat()
       if (sse) {
         const lines = buffer.split(/\r?\n/)
         buffer = done ? '' : lines.pop() || ''
@@ -270,7 +282,9 @@ async function receiveChatStream(
           const payload = trimmed.slice(5).trim()
           if (!payload || payload === '[DONE]') continue
           try {
-            ingestChunk(JSON.parse(payload) as ChatChunk, st, task, emitCommentary, hooks)
+            if (ingestChunk(JSON.parse(payload) as ChatChunk, st, task, emitCommentary, hooks)) {
+              onPulse?.()
+            }
           } catch {}
         }
       }

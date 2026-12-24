@@ -138,6 +138,12 @@ export function createSafeStreamHooks(
       markFirstByte()
       if (!guardSignal.aborted) hooks.onActivity?.()
     },
+    onThinking: (text) => {
+      markFirstByte()
+      if (guardSignal.aborted || !text) return
+      if (containsCredential(text.length > 512 ? text.slice(-512) : text)) return
+      hooks.onThinking?.(text)
+    },
     onCommentary: (t) => {
       markFirstByte()
       if (!guardSignal.aborted && !containsCredential(t)) hooks.onCommentary?.(t)
